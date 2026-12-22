@@ -57,7 +57,7 @@ const vidIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
         const v = e.target;
         if (e.isIntersecting && !REDUCED && !v.dataset.userPaused) {
-            if (!v.currentSrc && v.dataset.src) v.src = v.dataset.src;
+            if (!v.currentSrc && v.dataset.src) v.src = (MOBILE.matches && v.dataset.srcM) || v.dataset.src;
             v.play().catch(() => {});
         } else if (!e.isIntersecting && !v.paused) v.pause();
     });
