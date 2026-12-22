@@ -12,16 +12,21 @@
     </script>
 
     <!-- ================= Google tag: GA4 + Google Ads =================
-         Replace  G-XXXXXXXXXX   with the GA4 Measurement ID
-         Replace  AW-XXXXXXXXXX  with the Google Ads Conversion ID
-         (3 places total: the src URL and the two config lines)          -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+         Fill in the two IDs. Until then nothing loads from Google.
+         Conversions also need GOOGLE_ADS_CONVERSION further down.        -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');                                     // GA4
-        gtag('config', 'AW-XXXXXXXXXX', { allow_enhanced_conversions: true }); // Google Ads
+        (function (GA4_ID, ADS_ID) {
+            var id = GA4_ID || ADS_ID;
+            if (!id) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            if (GA4_ID) gtag('config', GA4_ID);
+            if (ADS_ID) gtag('config', ADS_ID, { allow_enhanced_conversions: true });
+            var s = document.createElement('script');
+            s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.appendChild(s);
+        })('', '');   // 'G-...', 'AW-...'
     </script>
 
     <!-- ================= Meta Pixel =================
@@ -407,7 +412,7 @@
     </div>
 
     <!-- ================= Supabase client ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
     <script>
         const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
