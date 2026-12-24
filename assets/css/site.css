@@ -2428,3 +2428,13 @@ main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer
 /* Dog supplements exclusion note (8 Dec) */
 .fit-note { margin: 22px auto 0; max-width: 720px; display: flex; gap: 10px; align-items: flex-start; justify-content: center; text-align: left; font-size: 15px; line-height: 1.55; color: inherit; opacity: .9; }
 .fit-note svg, .fit-note i { width: 18px; height: 18px; flex: none; margin-top: 3px; }
+
+/* Social links: company accounts in the footer, Hasan's LinkedIn beside his photo (25 Dec) */
+.foot-social { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; }
+.foot .foot-social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; color: #fff; font-weight: 500; }
+.foot .foot-social a:hover { color: var(--yellow); }
+.li-link { display: inline-flex; align-items: baseline; gap: 7px; padding: 10px 0; font-size: 15.5px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.li-link svg { align-self: center; }
+.li-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.story figcaption .li-link { display: flex; align-items: center; width: fit-content; }
+.tm-link:has(+ .li-link) { margin-right: 20px; }
