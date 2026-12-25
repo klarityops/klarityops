@@ -12,7 +12,7 @@ const nice = s => { const d = parse(s); return d ? d.toLocaleDateString('en-US',
 const num = v => { if (v === '' || v == null) return null; const n = Number(String(v).replace(/[$,%\s]/g, '')); return Number.isFinite(n) ? n : null; };
 const money = n => '$' + Number(n || 0).toLocaleString('en-US', {maximumFractionDigits: 2});
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const COLS = ['cards', 'rules', 'metrics', 'promises', 'pos', 'changes', 'meta'];
+const COLS = ['cards', 'rules', 'metrics', 'promises', 'pos', 'changes', 'meta', 'asks'];
 const TABS = {decide: 'Decision Desk', monday: 'Monday Room', po: 'PO Chaser', setup: 'Setup'};
 const MARK = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2F5BFF"/><rect x="12.5" y="11" width="6.5" height="26" rx="3.25" fill="#fff"/><path d="M29.5 35 L23 27 L35.5 12.5" stroke="#FFE14D" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
 
@@ -65,8 +65,15 @@ window.OpsDesk = function mount(root, opt = {}) {
   let toastEl, toastT;
 
   // ---------- data ----------
-  const all = c => Object.entries(S.data[c]).map(([id, d]) => ({id, ...d}));
-  const get = (c, id) => S.data[c][id];
+  // Staff can't read decisions. Each person writes only their own "asks" document, and the owner's page shows those items as cards.
+  const table = c => { if (c !== 'cards') return S.data[c]; const o = {}; for (const [u, d] of Object.entries(S.data.asks)) for (const it of Array.isArray(d.items) ? d.items : []) if (it?.id) o[`${u}-${it.id}`] = {...it, status: 'open'}; return {...o, ...S.data.cards}; };
+  const all = c => Object.entries(table(c)).map(([id, d]) => ({...d, id}));
+  const get = (c, id) => table(c)[id];
+  async function sendAsk(d) {
+    const me = await (await window.claude.use('user'))?.id(); if (!me) throw new Error('Sign in to Claude to send this.');
+    const ref = db.doc(`asks/${me}`), snap = await ref.get(), items = (snap.exists ? snap.data().items || [] : []).slice(-49);
+    await ref.set({items: [...items, {...d, id: uid()}]}); toast('Sent to the owner.');
+  }
   async function put(c, id, d) {
     const before = S.data[c][id];
     S.data[c][id] = d; draw();
@@ -107,7 +114,7 @@ window.OpsDesk = function mount(root, opt = {}) {
       {k: 'amount', l: 'Amount in $, if any', t: 'number', v: d.amount}, {k: 'due', l: 'Needed by', t: 'date', v: d.due},
       {k: 'facts', l: 'Facts, one per line', t: 'area', v: (d.facts || []).join('\n'), wide: 1},
       {k: 'rec', l: 'Suggested answer', t: 'sel', v: d.rec || 'ask', o: [['yes', 'Yes'], ['no', 'No'], ['ask', 'Ask for more'], ['delegate', 'Delegate']]}, {k: 'why', l: 'Why?', v: d.why}],
-      save: (v, d, id) => put('cards', id || uid(), {created: Date.now(), ...d, title: v.title, from: v.from, topic: v.topic, amount: num(v.amount), due: v.due, facts: v.facts.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 6), rec: v.rec, why: v.why, status: 'open'})},
+      save: (v, d, id) => { const c = {created: Date.now(), ...d, title: v.title, from: v.from, topic: v.topic, amount: num(v.amount), due: v.due, facts: v.facts.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 6), rec: v.rec, why: v.why, status: 'open'}; return S.blocked.cards ? sendAsk(c) : put('cards', id || uid(), c); }},
     rule: {title: 'Save a rule', note: 'The rule shows up as the suggested answer next time. A person still taps.', fields: d => [
       {k: 'topic', l: 'Topic', v: d.topic, req: 1}, {k: 'limit', l: 'Up to this amount in $', t: 'number', v: d.limit}, {k: 'choice', l: 'Answer', t: 'sel', v: d.choice || 'yes', o: [['yes', 'Yes'], ['no', 'No'], ['delegate', 'Delegate']]}, {k: 'who', l: 'Who can own this?', v: d.who}],
       save: (v, d, id) => put('rules', id || uid(), {topic: v.topic, limit: num(v.limit), choice: v.choice, who: v.who, created: Date.now(), sample: demo || !!d.sample})},
