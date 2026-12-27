@@ -230,7 +230,7 @@
     <!-- ================= VIDEO MODAL ================= -->
     <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
         <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
-        <video id="hasan-video" controls playsinline preload="none" poster="/assets/posters/hasan-intro.jpg" data-src="/assets/video/hasan-intro.mp4"></video>
+        <video id="hasan-video" controls playsinline preload="none" data-poster="/assets/posters/hasan-intro.webp" data-src="/assets/video/hasan-intro.mp4"></video>
     </div>
 
     <!-- ================= FREE KIT MODAL ================= -->
@@ -336,12 +336,10 @@
         </div>
     </div>
 
-    <!-- ================= Supabase client ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+    <!-- ================= Form backend and ad IDs (client loads on first form touch, see core.js) ================= -->
     <script>
         const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
-        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
         // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
@@ -350,8 +348,8 @@
         const META_PIXEL_ID = '1121491817533131';
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="/assets/js/core.js" defer></script>
 
-    <script src="/assets/js/site.js"></script>
+    <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

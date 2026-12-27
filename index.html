@@ -7,7 +7,7 @@
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        (c.koLater=c.koLater||[]).push(t);
     })(window, document, "clarity", "script", "wos5f145fn");
     </script>
 
@@ -38,11 +38,19 @@
             };
             if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
             n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
+            t.src = v; (f.koLater = f.koLater || []).push(t)
         }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '1121491817533131');
         fbq('track', 'PageView');
+
+        // Clarity and Meta load 1.5 s after the page, or at the first tap, scroll or key.
+        // Events fired earlier wait in the queues above, so nothing is lost while the page is open.
+        (function () {
+            var done = false;
+            function go() { if (done) return; done = true; (window.koLater || []).forEach(function (s) { document.head.appendChild(s); }); }
+            ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { window.addEventListener(e, go, { once: true, passive: true }); });
+            window.addEventListener('load', function () { setTimeout(go, 1500); });
+        })();
     </script>
     <noscript><img height="1" width="1" style="display:none"
         src="https://www.facebook.com/tr?id=1121491817533131&ev=PageView&noscript=1" alt="" /></noscript>
@@ -288,12 +296,12 @@
 
                 <div class="hero-visual rv" style="--d:2">
                     <div class="film-hero">
-                        <video id="hero-video" muted loop playsinline controls preload="metadata" poster="assets/posters/hero-video.jpg" data-src="assets/video/hero-video.mp4" data-src-m="assets/video/hero-video-m.mp4" aria-label="KlarityOps founder intro: why what got you to $10M won't get you to $100M+ and how KlarityOps takes day-to-day operations off your plate"></video>
+                        <video id="hero-video" muted loop playsinline controls preload="metadata" poster="assets/posters/hero-video.webp" data-src="assets/video/hero-video.mp4" data-src-m="assets/video/hero-video-m.mp4" aria-label="KlarityOps founder intro: why what got you to $10M won't get you to $100M+ and how KlarityOps takes day-to-day operations off your plate"></video>
                     </div>
                     <div class="hf-set">
                         <div class="hf hf-fig"><b>9 figure</b><span>DTC brand we ran ops inside</span></div>
-                        <figure class="hf hf-rev hf-r1"><span class="hf-stars" aria-label="5 stars">★★★★★</span><blockquote>“Excellent Asana project manager and coach.”</blockquote><figcaption><i>T</i><b>Tom</b><small>Verified client</small></figcaption></figure>
-                        <figure class="hf hf-rev hf-r2"><span class="hf-stars" aria-label="5 stars">★★★★★</span><blockquote>“Excellent work. He brought our vision to life.”</blockquote><figcaption><i>C</i><b>Carina</b><small>Verified client</small></figcaption></figure>
+                        <figure class="hf hf-rev hf-r1"><span class="hf-stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>“Excellent Asana project manager and coach.”</blockquote><figcaption><i>T</i><b>Tom</b><small>Verified client</small></figcaption></figure>
+                        <figure class="hf hf-rev hf-r2"><span class="hf-stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>“Excellent work. He brought our vision to life.”</blockquote><figcaption><i>C</i><b>Carina</b><small>Verified client</small></figcaption></figure>
                     </div>
                 </div>
             </div>
@@ -453,7 +461,7 @@
                 </div>
                 <div class="grid-2">
                     <a class="card ccase rv" href="case-pridola.html" aria-label="Read the Pridola case study">
-                        <span class="ccase-shot cover"><img src="assets/cases/cover-pridola.jpg" alt="" loading="lazy"><span class="ccase-logo"><img src="assets/logos/pridola-design.png" alt="Pridola" class="m"></span></span>
+                        <span class="ccase-shot cover"><img src="assets/cases/cover-pridola.webp" alt="" loading="lazy"><span class="ccase-logo"><img src="assets/logos/pridola-design.png" alt="Pridola" class="m"></span></span>
                         <span class="ccase-body">
                             <span class="ccase-meta"><span class="tag">Ecommerce · Shopify Plus</span><span class="ev">Client reported</span></span>
                             <h3>The weekly status meeting was deleted</h3>
@@ -462,7 +470,7 @@
                         </span>
                     </a>
                     <a class="card ccase rv" style="--d:1" href="case-solawave.html" aria-label="Read the Solawave case study">
-                        <span class="ccase-shot cover"><img src="assets/cases/cover-solawave.jpg" alt="" loading="lazy"><span class="ccase-logo"><img src="assets/logos/solawave.png" alt="Solawave"></span></span>
+                        <span class="ccase-shot cover"><img src="assets/cases/cover-solawave.webp" alt="" loading="lazy"><span class="ccase-logo"><img src="assets/logos/solawave.png" alt="Solawave"></span></span>
                         <span class="ccase-body">
                             <span class="ccase-meta"><span class="tag">Beauty · D2C skincare</span><span class="ev">Delivered system</span></span>
                             <h3>Three teams, one operating model</h3>
@@ -477,7 +485,7 @@
 
         <section class="sec story" id="founder" aria-labelledby="story-h">
             <div class="wrap story-grid">
-                <figure class="rv"><img src="assets/team/hasan-ijaz.jpg" alt="Hasan Ijaz, founder of KlarityOps, smiling in a grey blazer" width="560" height="700" loading="lazy"><figcaption><b>Hasan Ijaz</b>Founder &amp; Strategy Lead<a class="li-link" href="https://www.linkedin.com/in/hasan-ijaz/" target="_blank" rel="noopener" aria-label="LinkedIn, Hasan Ijaz, opens in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></figcaption></figure>
+                <figure class="rv"><img src="assets/team/hasan-ijaz.webp" alt="Hasan Ijaz, founder of KlarityOps, smiling in a grey blazer" width="560" height="700" loading="lazy"><figcaption><b>Hasan Ijaz</b>Founder &amp; Strategy Lead<a class="li-link" href="https://www.linkedin.com/in/hasan-ijaz/" target="_blank" rel="noopener" aria-label="LinkedIn, Hasan Ijaz, opens in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></figcaption></figure>
                 <div class="rv" style="--d:1">
                     <h2 id="story-h" class="h2">I ran ops inside a <span class="hl">9 figure DTC brand.</span></h2>
                     <p>I left coding to run operations. Tasks, approvals and priorities were spread across too many places, and every big call came back to the founder.</p>
@@ -495,7 +503,7 @@
                     <h2 class="h2">A small step in. Fixed prices.</h2>
                     <p class="sub">Start with a free Loom. Then a deep check, the 30 day build, and a retainer if you want us to keep it running. Never billed by the hour.</p>
                 </div>
-                <div class="plans swipe">
+                <div class="plans swipe ladder">
                     <article class="card plan rv">
                         <span class="pl">0 · Start free</span>
                         <h3>Free Loom</h3>
@@ -576,7 +584,7 @@
         <section id="book-cta">
             <div class="wrap">
                 <div class="cta-box rv">
-                    <div class="faces" aria-hidden="true"><img src="assets/team/hasan-ijaz.jpg" alt=""><img src="assets/team/amna-qaisar.jpg" alt=""><img src="assets/team/huzaifa-farooq.jpg" alt=""></div>
+                    <div class="faces" aria-hidden="true"><img src="assets/team/hasan-ijaz-s.webp" alt="" width="56" height="56" loading="lazy"><img src="assets/team/amna-qaisar-s.webp" alt="" width="56" height="56" loading="lazy"><img src="assets/team/huzaifa-farooq-s.webp" alt="" width="56" height="56" loading="lazy"></div>
                     <h2 class="lc">stop running it. start growing it<span class="stop">.</span></h2>
                     <p>20 minutes with an operator who ran ops inside a brand that grew past $100M+.</p>
                     <div class="btns"><a class="btn btn-white" href="book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a></div>
@@ -618,7 +626,7 @@
     <!-- ================= VIDEO MODAL ================= -->
     <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
         <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
-        <video id="hasan-video" controls playsinline preload="none" poster="assets/posters/hasan-intro.jpg" data-src="assets/video/hasan-intro.mp4"></video>
+        <video id="hasan-video" controls playsinline preload="none" data-poster="assets/posters/hasan-intro.webp" data-src="assets/video/hasan-intro.mp4"></video>
     </div>
 
     <!-- ================= FREE KIT MODAL ================= -->
@@ -724,12 +732,10 @@
         </div>
     </div>
 
-    <!-- ================= Supabase client ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+    <!-- ================= Form backend and ad IDs (client loads on first form touch, see core.js) ================= -->
     <script>
         const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
-        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
         // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
@@ -738,8 +744,8 @@
         const META_PIXEL_ID = '1121491817533131';
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="assets/js/core.js" defer></script>
 
-    <script src="assets/js/site.js"></script>
+    <script src="assets/js/site.js" defer></script>
 </body>
 </html>

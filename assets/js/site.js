@@ -1,3 +1,6 @@
+// What is already on screen stays visible: only content further down waits for its reveal.
+// Hiding the first screen here is what used to hold back the headline until every script had loaded.
+document.querySelectorAll('.rv').forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); });
 document.documentElement.classList.add('js');
 if (window.lucide) lucide.createIcons();
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -361,7 +364,7 @@ const hasanVideo = document.getElementById('hasan-video');
 let vmReturn = null;
 function openVideoModal() {
     vmReturn = document.activeElement;
-    if (!hasanVideo.currentSrc) hasanVideo.src = hasanVideo.dataset.src;
+    if (!hasanVideo.currentSrc) { hasanVideo.poster = hasanVideo.dataset.poster; hasanVideo.src = hasanVideo.dataset.src; }
     openOverlay(videoModal);
     hasanVideo.play().catch(() => {});
 }
