@@ -30,10 +30,15 @@ mobileNavToggle.addEventListener('click', openMobileNav);
 window.addEventListener('resize', () => { if (window.innerWidth > 1040) closeMobileNav(); });
 
 /* ---------------- Reveal ---------------- */
+const reveals = [...document.querySelectorAll('.rv')];
 const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        // Anything above this point was scrolled past, even if a fast scroll or a jump link skipped it.
+        reveals.splice(0, reveals.indexOf(e.target) + 1).forEach((el) => { el.classList.add('in'); io.unobserve(el); });
+    });
 }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+reveals.forEach((el) => io.observe(el));
 
 /* ---------------- Count up ---------------- */
 const countIO = new IntersectionObserver((entries) => {
@@ -59,13 +64,16 @@ const MOBILE = window.matchMedia('(max-width: 760px)');
 const vidIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
         const v = e.target;
-        if (e.isIntersecting && !REDUCED && !v.dataset.userPaused) {
+        if (e.isIntersecting && !v.dataset.userPaused) {
             if (!v.currentSrc && v.dataset.src) v.src = (MOBILE.matches && v.dataset.srcM) || v.dataset.src;
+            if (REDUCED) return;   // reduced motion: ready to play, but only when the visitor presses play
             v.play().catch(() => {});
         } else if (!e.isIntersecting && !v.paused) v.pause();
     });
 }, { threshold: 0.35 });
-['hero-video', 'hero-video-m', 'film-b', 'film-b-m'].forEach((id) => { const v = document.getElementById(id); if (v) vidIO.observe(v); });
+// Videos start after the page itself has loaded, so they never slow down the text and pictures.
+const startVideos = () => ['hero-video', 'hero-video-m', 'film-b', 'film-b-m'].forEach((id) => { const v = document.getElementById(id); if (v) vidIO.observe(v); });
+if (document.readyState === 'complete') startVideos(); else window.addEventListener('load', startVideos);
 
 if (document.getElementById('film-toggle')) {
 const filmB = document.getElementById('film-b'), filmBm = document.getElementById('film-b-m');
@@ -247,7 +255,7 @@ document.querySelectorAll('.swipe').forEach((track) => {
 
 /* ---------------- Sticky booking bar (mobile) ---------------- */
 (function stickyBar() {
-    const bar = document.getElementById('mbar'), btn = bar?.querySelector('button');
+    const bar = document.getElementById('mbar'), btn = bar?.querySelector('a, button');
     const heroCtas = document.querySelector('.hero-ctas'), bookCta = document.getElementById('book-cta');
     // Pages without a hero CTA row (404) have nothing to scroll past: leave the bar hidden.
     if (!bar || !btn || !heroCtas) return;

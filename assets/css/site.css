@@ -2438,3 +2438,69 @@ main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer
 .li-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .story figcaption .li-link { display: flex; align-items: center; width: fit-content; }
 .tm-link:has(+ .li-link) { margin-right: 20px; }
+
+/* =====================================================================
+   Design pass (27 Dec): calmer type, no empty cards in pricing, tighter phone
+   ===================================================================== */
+/* No single words left alone on the last line */
+h2, h3, .sub { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+/* Supporting text in the body ink, not grey */
+.sec-head .sub, .pc-card p { color: var(--text); }
+.btn:not(.btn-ghost), .btn:not(.btn-ghost):hover { box-shadow: none; }
+.kit-t small { font-size: 13px; letter-spacing: 0; text-transform: none; }
+/* Two white sections in a row need one gap, not two */
+#friction + #system, .story + #engagement { padding-top: 32px; }
+
+/* Problem cards: read from the left, like everything else on the page */
+@media (min-width: 761px) {
+    .pc-card { text-align: left; }
+    .pc-ic { margin-left: 0; }
+}
+
+/* Pricing as a ladder: two small steps, then the build at full width, then the retainer */
+@media (min-width: 861px) {
+    .plans.ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .ladder .plan { padding: 34px 36px 36px; }
+    .ladder .plan h3 { min-height: 0; font-size: 1.6rem; }
+    .ladder .plan .pd { font-size: 16.5px; max-width: 44ch; }
+    .ladder .plan li { font-size: 16px; }
+    .ladder .plan .btn { width: fit-content; min-width: 240px; }
+    .ladder .plan:nth-child(n+3) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; grid-template-rows: repeat(5, auto) 1fr; justify-items: start; }
+    .ladder .plan:nth-child(n+3) > * { grid-column: 1; }
+    .ladder .plan:nth-child(n+3) > ul { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; }
+    .ladder .plan:nth-child(n+3) > .btn { margin-top: 26px; align-self: end; }
+    .ladder .plan.feat { padding: 48px 52px; }
+    .ladder .plan.feat h3 { font-size: 2.1rem; line-height: 1.14; max-width: 14ch; }
+    .ladder .plan.feat .price { font-size: 3.4rem; margin-top: 24px; }
+    .ladder .plan.feat ul { gap: 18px; }
+    .ladder .plan.feat li { font-size: 17.5px; line-height: 1.5; }
+    .ladder .plan.feat .seal { top: -30px; right: 40px; }
+}
+@media (max-width: 760px) {
+    /* Each card is as tall as its own content: no blank space above the button */
+    .plans.ladder { align-items: flex-start; }
+    .plans.ladder .plan .btn { margin-top: 0; }
+    /* The icon sits with the first word instead of alone at the screen edge */
+    .hero .eyebrow-i { display: block; text-align: center; text-wrap: balance; }
+    .hero .eyebrow-i .lucide { display: inline-block; width: 17px; height: 17px; margin-right: 7px; vertical-align: -3px; }
+}
+@media (max-width: 860px) { .story figure { max-width: none; } .story figure img { aspect-ratio: 1 / 1.08; object-fit: cover; object-position: top; } }
+
+/* Team beliefs: rows out of focus stay readable */
+.beliefs.focus li { opacity: .6; }
+.beliefs .bn small { color: rgba(255,255,255,.75); }
+
+/* Phone booking bar: solid, two tidy lines */
+.mbar { background: var(--navy); }
+.mbar small { font-size: 13px; text-wrap: balance; }
+/* Inbox Sweep: long demo rows no longer push the page wider than the phone */
+.ps-copy, .ism, .ism-card, .ism-item { min-width: 0; }
+
+/* Phone hero: video first, then headline, text and buttons. The booking button still fits on the first screen. */
+@media (max-width: 760px) {
+    .hero { padding-top: 16px; }
+    .hero .hero-visual { display: contents; }
+    .hero .film-hero { order: 0; margin-bottom: 20px; }
+    .hero .hf-set { order: 6; margin-top: 24px; }
+}
