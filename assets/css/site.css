@@ -1957,6 +1957,9 @@ p, li { text-wrap: pretty; }
     /* Pricing: each card is as tall as its own content */
     .plans.swipe { align-items: flex-start; }
     .plans.swipe .plan .btn { margin-top: 0; }
+    /* Case covers: a smaller logo, so it no longer covers the picture's own words */
+    .ccase-shot.cover .ccase-logo { top: 10px; left: 10px; height: 28px; padding: 0 9px; border-radius: 8px; }
+    .ccase-shot.cover .ccase-logo img { height: 12px; } .ccase-shot.cover .ccase-logo img.m { height: 20px; }
     /* Booking bar: solid, two tidy lines */
     .mbar { background: var(--navy); }
     .mbar small { font-size: 13px; text-wrap: balance; }
