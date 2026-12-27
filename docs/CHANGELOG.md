@@ -6,6 +6,14 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 27 December 2026: client logos run again
+
+| What changed | Why |
+|---|---|
+| The client logos move again, a little faster than before, with a much thinner fade at the edges. | The earlier release today stopped them so that none was faded. The owner prefers them moving, and the thin fade keeps them readable. |
+
+---
+
 ## 27 December 2026: faster site, fixed sections
 
 Goal: load faster and fix weak spots in the design. The look, the sections, the offers and the prices stay the same.
