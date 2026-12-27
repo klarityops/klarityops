@@ -2497,10 +2497,14 @@ p, li { text-wrap: pretty; }
 /* Inbox Sweep: long demo rows no longer push the page wider than the phone */
 .ps-copy, .ism, .ism-card, .ism-item { min-width: 0; }
 
-/* Phone hero: video first, then headline, text and buttons. The booking button still fits on the first screen. */
+/* Phone hero: tag, headline, video, description, buttons. The booking button still fits on the first screen. */
 @media (max-width: 760px) {
-    .hero { padding-top: 16px; }
+    .hero { padding-top: 20px; }
     .hero .hero-visual { display: contents; }
-    .hero .film-hero { order: 0; margin-bottom: 20px; }
-    .hero .hf-set { order: 6; margin-top: 24px; }
+    .hero .film-hero { order: 3; margin-top: 20px; }
+    .hero .lead { order: 4; margin-top: 20px; }
+    .hero-ctas { order: 5; margin-top: 20px; }
+    .hero .dry { order: 6; }
+    .hero .facts { order: 7; }
+    .hero .hf-set { order: 8; margin-top: 24px; }
 }
