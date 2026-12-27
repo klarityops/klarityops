@@ -1964,3 +1964,77 @@ p, li { text-wrap: pretty; }
     .mbar { background: var(--navy); }
     .mbar small { font-size: 13px; text-wrap: balance; }
 }
+
+/* =====================================================================
+   Section fixes (27 Dec 2026). One problem solved per section, look unchanged.
+   ===================================================================== */
+/* Highlight: a wrapped line starts at the same edge as the line above it */
+.hl { padding-left: 0; padding-right: 0; }
+/* White section after white section: one gap, not two */
+#system, #engagement { padding-top: 32px; }
+
+/* Client logos: five fit on a computer, so they stand still and none is faded out */
+@media (min-width: 1041px) {
+    .hf-r1 { top: -100px; }
+    .logo-viewport { -webkit-mask-image: none; mask-image: none; }
+    .logo-row { width: auto; animation: none; gap: 0 32px; padding: 0; justify-content: space-between; }
+    .logo-row .dup { display: none; }
+    .logo-row img { opacity: .8; }
+}
+
+/* Problem cards: each opens with a small picture of the problem, text reads from the left */
+.pc-card { text-align: left; padding: 14px 14px 24px; }
+.pc-card h3 { font-size: 1.3rem; padding: 0 10px; }
+.pc-card p { font-size: 16px; padding: 0 10px; }
+.pc-ui { display: flex; flex-direction: column; justify-content: center; gap: 7px; height: 152px; margin-bottom: 20px; padding: 14px; border-radius: 12px; background: var(--bg-2); font-size: 13px; line-height: 1.3; color: var(--ink); }
+.pc-ui b { font-weight: 700; } .pc-ui i, .pc-ui em { font-style: normal; }
+.pu-list > span { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.pu-list i { color: #A8480B; white-space: nowrap; }
+.pu-gap { flex-direction: row; align-items: center; justify-content: space-between; gap: 0; }
+.pu-gap b { padding: 10px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.pu-gap i { flex: 1; text-align: center; color: var(--red); padding-bottom: 22px; margin-top: 0; background: repeating-linear-gradient(90deg, var(--red) 0 5px, transparent 5px 10px) 0 calc(100% - 8px) / 100% 2px no-repeat; }
+.pu-chat { align-items: flex-start; }
+.pu-chat b { padding: 8px 12px; border-radius: 12px 12px 12px 3px; background: #fff; border: 1px solid var(--line); font-weight: 500; }
+.pu-chat b:nth-child(2) { margin-left: 18px; } .pu-chat b:nth-child(3) { margin-left: 36px; }
+.pu-week > span { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pu-week > span i { color: var(--muted); }
+.pu-week b { padding: 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.pu-week .off { grid-column: span 2; background: var(--navy); border-color: var(--navy); color: #fff; }
+.pu-week em { padding: 8px 10px; border-radius: 8px; background: #FDEDEE; color: #A3262B; font-weight: 700; }
+
+/* Proof: the picture has the number, the text says what changed */
+.ccase h3 { font-size: 1.7rem; line-height: 1.15; }
+.cc-p { display: block; margin: 12px 0 24px; font-size: 17px; line-height: 1.55; color: var(--text); }
+
+/* Founder: three facts fill the empty half of the text column */
+.story-facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 28px 0 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.story-facts li { font-size: 16px; color: var(--text); }
+.story-facts b { display: block; font: 800 2.3rem/1 var(--display); color: var(--ink); margin-bottom: 6px; }
+
+/* Guarantees: number and promise on one line */
+.gs-2 > div { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; align-items: center; }
+.gs-2 b { margin-top: 0; font-size: 1.2rem; }
+.gs-2 p { grid-column: 2; font-size: 16px; margin-top: 4px; }
+
+/* Questions: the button keeps its shape, only the plus turns */
+.faq details[open] .pm { transform: none; }
+.faq summary .pm .lucide { transition: transform .3s var(--ease); }
+.faq details[open] .pm .lucide { transform: rotate(45deg); }
+
+/* Close: no lonely last line, readable small line */
+.cta-box p { text-wrap: balance; }
+.cta-box .dry-w { color: var(--on-navy); }
+
+@media (max-width: 760px) {
+    #system, #engagement { padding-top: 24px; }
+    /* The line above already says it */
+    .hero .hf-fig { display: none; }
+    .pc-card { display: block; padding: 12px 12px 20px; }
+    .pc-ui { height: auto; min-height: 118px; margin-bottom: 16px; }
+    .pc-card p { margin-top: 8px; }
+    .ccase h3 { font-size: 1.45rem; }
+    .cc-p { font-size: 16px; margin: 10px 0 18px; }
+    .story-facts { gap: 12px; justify-content: space-between; margin: 20px 0; padding-top: 20px; }
+    .story-facts li { font-size: 14px; max-width: 32%; } .story-facts b { font-size: 1.9rem; }
+}
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; gap: 14px; } .plans .plan h3 { min-height: 0; } .plans .plan .btn { margin-top: 0; } }
