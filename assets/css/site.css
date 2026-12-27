@@ -1974,7 +1974,6 @@ p, li { text-wrap: pretty; }
 #system, #engagement { padding-top: 32px; }
 
 /* Client logos: they run, with only a thin fade at the edges so each one is readable */
-@media (min-width: 1041px) { .hf-r1 { top: -100px; } }
 .logo-viewport { -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
 .logo-row { animation-duration: 32s; margin-left: 30px; }
 .logo-row img { opacity: .8; }
@@ -1989,6 +1988,7 @@ p, li { text-wrap: pretty; }
 .pu-list i { color: #A8480B; white-space: nowrap; }
 .pu-gap { flex-direction: row; align-items: center; justify-content: space-between; gap: 0; }
 .pu-gap b { padding: 10px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.pu-gap i span { display: block; }
 .pu-gap i { flex: 1; text-align: center; color: var(--red); padding-bottom: 22px; margin-top: 0; background: repeating-linear-gradient(90deg, var(--red) 0 5px, transparent 5px 10px) 0 calc(100% - 8px) / 100% 2px no-repeat; }
 .pu-chat { align-items: flex-start; }
 .pu-chat b { padding: 8px 12px; border-radius: 12px 12px 12px 3px; background: #fff; border: 1px solid var(--line); font-weight: 500; }
@@ -2038,3 +2038,67 @@ p, li { text-wrap: pretty; }
 /* Booking box after a coloured section: a gap, so the two do not touch */
 .sec-tint + #book-cta:not(.sec), .fit + #book-cta:not(.sec), .beliefs + #book-cta:not(.sec) { padding-top: 104px; }
 @media (max-width: 760px) { .sec-tint + #book-cta:not(.sec), .fit + #book-cta:not(.sec), .beliefs + #book-cta:not(.sec) { padding-top: 64px; } }
+
+/* =====================================================================
+   Pictures, icons and motion (27 Dec 2026)
+   Motion is used only where it explains something, plays once, and stops.
+   Markup: put data-play on the block, .m-up / .m-pop / .m-draw / .m-x on its parts,
+   and --t for the start time in milliseconds. The finished picture is the default state.
+   ===================================================================== */
+.cv { display: block; width: 100%; height: 100%; font-family: var(--sans); font-weight: 500; }
+.cv .d { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; }
+.m-draw { stroke-dasharray: 1; }
+.m-pop { transform-box: fill-box; transform-origin: center; }
+.m-x { transform-origin: left; }
+
+/* One arrow style: the drawn icon, never a typed character. It moves a little on hover. */
+.tool-line .lucide, .more-link .lucide, .kit-go .lucide, .foot .lucide-arrow-up-right { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.17em; stroke-width: 2.2; transition: transform .2s var(--ease); }
+@media (hover: hover) {
+    a:hover > .lucide-arrow-right, a:hover .kit-go .lucide-arrow-right { transform: translateX(4px); }
+    a:hover > .lucide-arrow-up-right, a:hover .kit-go .lucide-arrow-up-right { transform: translate(2px, -2px); }
+}
+.hf-stars .lucide { display: inline-block; width: 15px; height: 15px; margin-right: 2px; fill: currentColor; stroke-width: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-play]:not(.go) :is(.m-up, .m-pop, .m-draw) { opacity: 0; }
+    .js [data-play]:not(.go) .m-x { transform: scaleX(0); }
+    .go .m-up { animation: mUp .5s var(--ease) calc(var(--t) * 1ms) both; }
+    .go .m-pop { animation: mPop .42s cubic-bezier(.3, 1.4, .5, 1) calc(var(--t) * 1ms) both; }
+    .go .m-draw { animation: mDraw .7s var(--ease) calc(var(--t) * 1ms) both; }
+    .go .m-x { animation: mX .6s var(--ease) calc(var(--t) * 1ms) both; }
+    .cv.go .m-up, .cv .go .m-up { animation-name: mUpSvg; }
+
+    /* Hero: the cards arrive once instead of floating up and down forever */
+    .hf { animation: mUp .6s var(--ease) both; }
+    .hf-fig { animation-delay: .25s; } .hf-r1 { animation-delay: .45s; } .hf-r2 { animation-delay: .65s; }
+
+    /* How it works: the text answers the click */
+    .flow-panel:not([hidden]) :is(.fp-head, .fp-body) { animation: mUp .4s var(--ease) both; }
+    .flow-panel:not([hidden]) .fp-body { animation-delay: .06s; }
+
+    /* Pricing: the badge is stamped on, then the list is ticked off */
+    .js .plan.feat:not(.go) .seal, .js .plan.feat:not(.go) li .lucide { opacity: 0; }
+    .plan.feat.go .seal { animation: mStamp .45s cubic-bezier(.3, 1.3, .5, 1) .25s both; }
+    .plan.feat.go li .lucide { animation: mPop .35s cubic-bezier(.3, 1.4, .5, 1) calc(.55s + var(--i, 0) * .12s) both; }
+    .plan.feat li:nth-child(2) { --i: 1; } .plan.feat li:nth-child(3) { --i: 2; } .plan.feat li:nth-child(4) { --i: 3; } .plan.feat li:nth-child(5) { --i: 4; } .plan.feat li:nth-child(6) { --i: 5; }
+
+    /* Scorecard: the pages slide up out of the card */
+    .js .kit-feat:not(.go) .kit-pages img { transform: translateY(150px); }
+    .kit-pages img { transition-duration: .7s; } .kit-pages img:last-child { transition-delay: .08s; }
+
+    /* Last call: the three people step in, then the full stop lands */
+    .js .cta-box[data-play]:not(.go) :is(.faces img, .stop) { opacity: 0; }
+    .cta-box.go .faces img { animation: mFace .5s var(--ease) both; }
+    .cta-box.go .faces img:nth-child(2) { animation-delay: .12s; } .cta-box.go .faces img:nth-child(3) { animation-delay: .24s; }
+    .cta-box.go .stop { display: inline-block; animation: mDrop .45s cubic-bezier(.3, 1.4, .5, 1) .6s both; }
+}
+@keyframes mUp { from { opacity: 0; transform: translateY(12px); } }
+@keyframes mUpSvg { from { opacity: 0; transform: translateY(26px); } }
+@keyframes mPop { from { opacity: 0; transform: scale(.5); } }
+@keyframes mDraw { from { opacity: 0; stroke-dashoffset: 1; } 12% { opacity: 1; } }
+@keyframes mX { from { transform: scaleX(0); } }
+@keyframes mStamp { from { opacity: 0; scale: 1.9; } }
+@keyframes mFace { from { opacity: 0; transform: translateX(-22px); } }
+@keyframes mDrop { from { opacity: 0; transform: translateY(-.5em); } }
+/* The review card sits above the film, so it never covers a graphic inside it */
+@media (min-width: 1041px) { .hf-r1 { top: auto; bottom: calc(100% - 4px); } }

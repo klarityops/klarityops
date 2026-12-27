@@ -6,6 +6,25 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 27 December 2026: pictures, icons and motion
+
+Rule for motion: it plays once, explains something, and stops. People who turn on "Reduce motion" see the finished picture straight away.
+
+| Where | What changed | Why |
+|---|---|---|
+| Hero cards | The review cards and the badge arrive once instead of floating all the time. | Constant movement competed with the video. The top review card also sits above the video now, so it never covers a graphic. |
+| The problem | Each small picture plays its problem: requests pile up, the handoff breaks, questions stack, work stops while you are away. | A picture that shows the problem is quicker to understand than a still one. |
+| How it works | The text of a step moves in when you choose it. | It answers the click. |
+| Proof and Case studies | The case pictures are now drawn on the page and play their story: the meeting is crossed out, three teams join into one line, work passes each check. | They were flat images. Now they are sharp on every screen. |
+| Founder | The three facts count up. | A small sign that the numbers matter. |
+| Pricing | The badge is stamped on and the list of the 30 day build is ticked off. | It draws the eye to the main offer once. |
+| Last booking box | The three photos step in, then the yellow full stop lands. | The page closes with the people behind it. |
+| Icons, all pages | Typed arrows and stars are now drawn icons, and arrows move slightly on hover. | Typed symbols look different on every device. |
+
+To animate something new: put `data-play` on the block, one of `m-up`, `m-pop`, `m-draw` or `m-x` on its parts, and `--t` for the start time in milliseconds. The styles are at the end of `assets/css/site.css`.
+
+---
+
 ## 27 December 2026: client logos run again
 
 | What changed | Why |
