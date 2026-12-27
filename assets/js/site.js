@@ -1,3 +1,6 @@
+// What is already on screen stays visible: only content further down waits for its reveal.
+// Hiding the first screen here is what used to hold back the headline until every script had loaded.
+document.querySelectorAll('.rv').forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); });
 document.documentElement.classList.add('js');
 if (window.lucide) lucide.createIcons();
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,10 +30,15 @@ mobileNavToggle.addEventListener('click', openMobileNav);
 window.addEventListener('resize', () => { if (window.innerWidth > 1040) closeMobileNav(); });
 
 /* ---------------- Reveal ---------------- */
+const reveals = [...document.querySelectorAll('.rv')];
 const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        // Anything above this point was scrolled past, even if a fast scroll or a jump link skipped it.
+        reveals.splice(0, reveals.indexOf(e.target) + 1).forEach((el) => { el.classList.add('in'); io.unobserve(el); });
+    });
+}, { rootMargin: '0px 0px 12% 0px' });   // starts just before the section is on screen, so nobody meets a blank area
+reveals.forEach((el) => io.observe(el));
 
 /* ---------------- Count up ---------------- */
 const countIO = new IntersectionObserver((entries) => {
@@ -56,42 +64,16 @@ const MOBILE = window.matchMedia('(max-width: 760px)');
 const vidIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
         const v = e.target;
-        if (e.isIntersecting && !REDUCED && !v.dataset.userPaused) {
-            if (!v.currentSrc && v.dataset.src) v.src = v.dataset.src;
+        if (e.isIntersecting && !v.dataset.userPaused) {
+            if (!v.currentSrc && v.dataset.src) v.src = (MOBILE.matches && v.dataset.srcM) || v.dataset.src;
+            if (REDUCED) return;   // reduced motion: ready to play, but only when the visitor presses play
             v.play().catch(() => {});
         } else if (!e.isIntersecting && !v.paused) v.pause();
     });
 }, { threshold: 0.35 });
-['hero-video', 'hero-video-m', 'film-b', 'film-b-m'].forEach((id) => { const v = document.getElementById(id); if (v) vidIO.observe(v); });
-
-if (document.getElementById('film-toggle')) {
-const filmB = document.getElementById('film-b'), filmBm = document.getElementById('film-b-m');
-const activeFilm = () => (MOBILE.matches ? filmBm : filmB);
-const filmToggle = document.getElementById('film-toggle');
-function setToggleIcon(paused) {
-    filmToggle.innerHTML = `<i data-lucide="${paused ? 'play' : 'pause'}"></i>`;
-    filmToggle.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
-    if (window.lucide) lucide.createIcons();
-}
-filmToggle.addEventListener('click', () => {
-    const v = activeFilm();
-    if (!v.currentSrc) v.src = v.dataset.src;
-    if (v.paused) { delete v.dataset.userPaused; v.play().catch(() => {}); }
-    else { v.dataset.userPaused = '1'; v.pause(); }
-});
-[filmB, filmBm].forEach((v) => {
-    v.addEventListener('play', () => { if (v === activeFilm()) setToggleIcon(false); });
-    v.addEventListener('pause', () => { if (v === activeFilm()) setToggleIcon(true); });
-});
-document.getElementById('film-full').addEventListener('click', () => {
-    const v = activeFilm();
-    if (!v.currentSrc) v.src = v.dataset.src;
-    delete v.dataset.userPaused;
-    v.play().catch(() => {});
-    (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen)?.call(v);
-});
-if (REDUCED) setToggleIcon(true);
-}
+// Videos start after the page itself has loaded, so they never slow down the text and pictures.
+const startVideos = () => { const v = document.getElementById('hero-video'); if (v) vidIO.observe(v); };
+if (document.readyState === 'complete') startVideos(); else window.addEventListener('load', startVideos);
 
 /* ---------------- Logo marquee (mobile) ---------------- */
 const logoRow = document.querySelector('.logo-row');
@@ -100,45 +82,6 @@ if (logoRow) [...logoRow.children].forEach((img) => {
     c.classList.add('dup'); c.alt = ''; c.setAttribute('aria-hidden', 'true');
     logoRow.appendChild(c);
 });
-
-/* ---------------- Problem: notification feed ---------------- */
-(function feed() {
-    const APPS = { S: ['#4A154B', 'Slack'], M: ['#EA4335', 'Email'], W: ['#1FAF55', 'Auto reply'], C: ['#2F5BFF', 'Calendar'], K: ['#7B68EE', 'ClickUp'], H: ['#5E8E3E', 'Shopify'] };
-    const items = [
-        ['S', 'Ops', '8:42 AM', 'quick one, which packaging did we approve?'],
-        ['S', 'Purchasing', '9:03 AM', 'can you approve this PO? need it today'],
-        ['C', 'Status sync', '10:00 AM', '8 people · 60 min · updates only'],
-        ['M', 'Retail buyer', '10:20 AM', 'Can you confirm the ship date?'],
-        ['H', 'Inventory', '10:41 AM', 'Low stock: your best seller'],
-        ['S', '#launch', '11:05 AM', 'inserts are wrong again'],
-        ['K', 'Tasks', '11:30 AM', 'Overdue, no owner'],
-        ['M', 'Team', '11:52 AM', 'My last day is the 30th'],
-        ['W', 'You', '12:10 PM', 'Away till Monday (still on WhatsApp)']
-    ];
-    const list = document.getElementById('feed-list');
-    if (!list) return;
-    const cnt = document.getElementById('feed-count'), clock = document.getElementById('feed-time');
-    const make = ([a, ch, tm, msg]) => {
-        const el = document.createElement('div'); el.className = 'nt';
-        el.innerHTML = `<span class="ap" style="background:${APPS[a][0]}">${APPS[a][1][0]}</span><div class="tx"><div class="mt"><span><b>${APPS[a][1]}</b> · ${ch}</span><span>${tm}</span></div><p>${msg}</p></div>`;
-        return el;
-    };
-    let i = 0, timer = null, visible = false;
-    function step() {
-        if (!visible) return;
-        if (i >= items.length) { timer = setTimeout(() => { list.innerHTML = ''; i = 0; cnt.textContent = '0'; step(); }, 3200); return; }
-        const el = make(items[i]); el.classList.add('in'); list.prepend(el);
-        while (list.children.length > 7) list.lastChild.remove();
-        cnt.textContent = ++i; clock.textContent = items[i - 1][2];
-        timer = setTimeout(step, 1100);
-    }
-    if (REDUCED) { items.slice(0, 6).reverse().forEach((it) => list.appendChild(make(it))); cnt.textContent = items.length; return; }
-    new IntersectionObserver((es) => {
-        const was = visible; visible = es[0].isIntersecting;
-        if (visible && !was) { clearTimeout(timer); step(); }
-        if (!visible) clearTimeout(timer);
-    }, { threshold: 0.25 }).observe(list);
-})();
 
 /* ---------------- How it works: stepper (desktop) / timeline (mobile) ---------------- */
 (function flow() {
@@ -244,7 +187,7 @@ document.querySelectorAll('.swipe').forEach((track) => {
 
 /* ---------------- Sticky booking bar (mobile) ---------------- */
 (function stickyBar() {
-    const bar = document.getElementById('mbar'), btn = bar?.querySelector('button');
+    const bar = document.getElementById('mbar'), btn = bar?.querySelector('a, button');
     const heroCtas = document.querySelector('.hero-ctas'), bookCta = document.getElementById('book-cta');
     // Pages without a hero CTA row (404) have nothing to scroll past: leave the bar hidden.
     if (!bar || !btn || !heroCtas) return;
@@ -259,58 +202,6 @@ document.querySelectorAll('.swipe').forEach((track) => {
     if (bookCta) new IntersectionObserver((es) => { nearEnd = es.some((e) => e.isIntersecting); set(); }).observe(bookCta);
     MOBILE.addEventListener('change', set);
 })();
-
-/* ---------------- Systems gallery ---------------- */
-if (document.getElementById('gal-img')) {
-const GAL = [];
-const gtabs = [...document.querySelectorAll('.gtab')];
-const galImg = document.getElementById('gal-img'), galThumbs = document.getElementById('gal-thumbs');
-let galCat = 0, galIdx = 0;
-function galShow(idx) {
-    const c = GAL[galCat];
-    galIdx = (idx + c.imgs.length) % c.imgs.length;
-    const it = c.imgs[galIdx];
-    galImg.style.opacity = .35;
-    const pre = new Image();
-    pre.onload = () => { galImg.src = pre.src; galImg.alt = it.c; galImg.style.opacity = 1; };
-    pre.src = `assets/shots/${it.s}.jpg`;
-    document.getElementById('gal-cap').textContent = it.c;
-    document.getElementById('gal-count').textContent = `${galIdx + 1} / ${c.imgs.length}`;
-    [...galThumbs.children].forEach((t, n) => t.setAttribute('aria-current', n === galIdx ? 'true' : 'false'));
-}
-function galSelect(i) {
-    galCat = i;
-    const c = GAL[i];
-    gtabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
-    galThumbs.innerHTML = c.imgs.map((it, n) => `<button type="button" data-n="${n}" aria-label="Show: ${it.c}"><img src="assets/shots/t/${it.s}.jpg" alt="" loading="lazy"></button>`).join('');
-    document.getElementById('gal-before').textContent = c.b;
-    document.getElementById('gal-after').textContent = c.a;
-    const f = document.getElementById('gal-fact');
-    f.hidden = !c.f; f.querySelector('span').textContent = c.f;
-    galShow(0);
-}
-galThumbs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) galShow(+b.dataset.n); });
-document.getElementById('gal-prev').addEventListener('click', () => galShow(galIdx - 1));
-document.getElementById('gal-next').addEventListener('click', () => galShow(galIdx + 1));
-gtabs.forEach((t, i) => {
-    t.addEventListener('click', () => { galSelect(i); if (window.innerWidth <= 960) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
-    t.addEventListener('keydown', (e) => {
-        if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-        e.preventDefault();
-        const n = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : gtabs.length - 1)) % gtabs.length;
-        galSelect(n); gtabs[n].focus();
-    });
-});
-let gx = null;
-const stage = document.querySelector('.gal-stage');
-stage.addEventListener('touchstart', (e) => { gx = e.touches[0].clientX; }, { passive: true });
-stage.addEventListener('touchend', (e) => { if (gx === null) return; const dx = e.changedTouches[0].clientX - gx; if (Math.abs(dx) > 40) galShow(galIdx + (dx < 0 ? 1 : -1)); gx = null; });
-galSelect(0);
-document.getElementById('gal-main').addEventListener('click', (e) => {
-    const c = GAL[galCat];
-    openLightbox(c.imgs.map((it) => ({ src: `assets/shots/${it.s}.jpg`, cap: it.c })), galIdx, e.currentTarget);
-});
-}
 
 /* ---------------- Overlays (shared) ---------------- */
 function openOverlay(el) {
@@ -361,7 +252,7 @@ const hasanVideo = document.getElementById('hasan-video');
 let vmReturn = null;
 function openVideoModal() {
     vmReturn = document.activeElement;
-    if (!hasanVideo.currentSrc) hasanVideo.src = hasanVideo.dataset.src;
+    if (!hasanVideo.currentSrc) { hasanVideo.poster = hasanVideo.dataset.poster; hasanVideo.src = hasanVideo.dataset.src; }
     openOverlay(videoModal);
     hasanVideo.play().catch(() => {});
 }

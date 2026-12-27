@@ -7,21 +7,26 @@
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        (c.koLater=c.koLater||[]).push(t);
     })(window, document, "clarity", "script", "wos5f145fn");
     </script>
 
     <!-- ================= Google tag: GA4 + Google Ads =================
-         Replace  G-XXXXXXXXXX   with the GA4 Measurement ID
-         Replace  AW-XXXXXXXXXX  with the Google Ads Conversion ID
-         (3 places total: the src URL and the two config lines)          -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+         Fill in the two IDs. Until then nothing loads from Google.
+         Conversions also need GOOGLE_ADS_CONVERSION further down.        -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');                                     // GA4
-        gtag('config', 'AW-XXXXXXXXXX', { allow_enhanced_conversions: true }); // Google Ads
+        (function (GA4_ID, ADS_ID) {
+            var id = GA4_ID || ADS_ID;
+            if (!id) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            if (GA4_ID) gtag('config', GA4_ID);
+            if (ADS_ID) gtag('config', ADS_ID, { allow_enhanced_conversions: true });
+            var s = document.createElement('script');
+            s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.appendChild(s);
+        })('', '');   // 'G-...', 'AW-...'
     </script>
 
     <!-- ================= Meta Pixel =================
@@ -33,11 +38,19 @@
             };
             if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
             n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
+            t.src = v; (f.koLater = f.koLater || []).push(t)
         }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '1121491817533131');
         fbq('track', 'PageView');
+
+        // Clarity and Meta load 1.5 s after the page, or at the first tap, scroll or key.
+        // Events fired earlier wait in the queues above, so nothing is lost while the page is open.
+        (function () {
+            var done = false;
+            function go() { if (done) return; done = true; (window.koLater || []).forEach(function (s) { document.head.appendChild(s); }); }
+            ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { window.addEventListener(e, go, { once: true, passive: true }); });
+            window.addEventListener('load', function () { setTimeout(go, 1500); });
+        })();
     </script>
     <noscript><img height="1" width="1" style="display:none"
         src="https://www.facebook.com/tr?id=1121491817533131&ev=PageView&noscript=1" alt="" /></noscript>
@@ -259,7 +272,7 @@
         <section id="book-cta">
             <div class="wrap">
                 <div class="cta-box rv">
-                    <div class="faces" aria-hidden="true"><img src="assets/team/hasan-ijaz.jpg" alt=""><img src="assets/team/amna-qaisar.jpg" alt=""><img src="assets/team/huzaifa-farooq.jpg" alt=""></div>
+                    <div class="faces" aria-hidden="true"><img src="assets/team/hasan-ijaz-s.webp" alt="" width="56" height="56" loading="lazy"><img src="assets/team/amna-qaisar-s.webp" alt="" width="56" height="56" loading="lazy"><img src="assets/team/huzaifa-farooq-s.webp" alt="" width="56" height="56" loading="lazy"></div>
                     <h2 class="lc">stop running it. start growing it<span class="stop">.</span></h2>
                     <p>20 minutes with an operator who ran ops inside a brand that grew past $100M+.</p>
                     <div class="btns"><a class="btn btn-white" href="book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a></div>
@@ -300,7 +313,7 @@
     <!-- ================= VIDEO MODAL ================= -->
     <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
         <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
-        <video id="hasan-video" controls playsinline preload="none" poster="assets/posters/hasan-intro.jpg" data-src="assets/video/hasan-intro.mp4"></video>
+        <video id="hasan-video" controls playsinline preload="none" data-poster="assets/posters/hasan-intro.webp" data-src="assets/video/hasan-intro.mp4"></video>
     </div>
 
     <!-- ================= FREE KIT MODAL ================= -->
@@ -406,12 +419,10 @@
         </div>
     </div>
 
-    <!-- ================= Supabase client ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- ================= Form backend and ad IDs (client loads on first form touch, see core.js) ================= -->
     <script>
         const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
-        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
         // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
@@ -420,8 +431,8 @@
         const META_PIXEL_ID = '1121491817533131';
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="assets/js/core.js" defer></script>
 
-    <script src="assets/js/site.js"></script>
+    <script src="assets/js/site.js" defer></script>
 </body>
 </html>

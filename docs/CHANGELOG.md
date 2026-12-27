@@ -1,0 +1,96 @@
+# Website change log
+
+Every change to the website, with the reason for it. Newest first.
+
+**How to use this file.** Each release gets one section. Write what changed, why, and where it lives in the code. Add the section in the same commit as the change. This repository is public: do not write client details, lead data or account details here. The file is not published on the website (see `.vercelignore`).
+
+---
+
+## 27 December 2026: faster site, fixed sections
+
+Goal: load faster and fix weak spots in the design. The look, the sections, the offers and the prices stay the same.
+
+### Homepage, section by section
+
+| Section | What changed | Why |
+|---|---|---|
+| Hero, computer | Larger video. Highlighted headline lines start on the same edge as the others. | The video is the strongest part of the hero. Wrapped highlighted lines were pushed a little to the right. |
+| Hero, phone | Order is now tag, headline, video, description, buttons. | Visitors see the founder before the long text. The booking button still fits on the first screen. |
+| Hero, phone | The yellow "9 figure" badge is hidden. | The line above it says the same thing. |
+| Client logos | On wide screens they stand still, with no fade at the sides. | The strip moved and faded, so logos at the edge were half invisible. All five fit without moving. |
+| The problem | Each card starts with a small picture of the problem in place of an icon. Text is left aligned. The blue tint on the first card is gone. | Icons did not explain anything, centred paragraphs are harder to read, and the tint suggested one card mattered more. |
+| How it works | The coloured bars under the text are gone. Less empty space above. | The bars had no meaning. Two white sections in a row had a double gap. |
+| Proof | The two numbers under each case are replaced by one sentence. Larger titles. | "8 hrs" appeared twice on the same card, once in the picture and once below it. |
+| Proof, phone | Smaller client logos on the pictures. | The logos covered words inside the pictures. |
+| Founder | Three facts added: 6+ years in operations, 35+ brands, 4x Asana certified. | Half of the text column was empty, and these facts support the story. |
+| Pricing | The 30 day build card is wider than the others. The "day 30" badge no longer touches the next card. | Its longer list made the other three cards tall and mostly blank. |
+| Pricing, phone | All four prices are stacked. | Three of the four were hidden behind a swipe. |
+| Guarantees | Number and promise are on one line. | Shorter and quicker to read. |
+| Free templates | On a computer, the card shows two real pages of the scorecard. | Visitors can see what they get before they open it. |
+| Questions | The first answer is open. The button keeps its square shape and only the plus turns. | The whole button used to turn and looked like a tilted diamond. |
+| Last booking box | The small line is lighter in colour. No single word is left alone on the last line. | The small line was hard to read on navy. |
+
+### All pages
+
+| What changed | Why |
+|---|---|
+| The booking bar on phones appears again. | A script looked for a button where the bar has a link, so the bar never showed. |
+| Sections appear just before they scroll into view, and anything already passed is shown. | A fast scroll could leave blank areas. |
+| Supporting text is darker and small text is larger in several places. | Light grey small text was hard to read. |
+| The booking box has a gap above it on the FAQ, Asana and Team pages. | It touched the coloured section above. |
+| Inbox Sweep fits the phone screen. | Long example rows made the page wider than the phone. |
+
+### Speed
+
+| What changed | Why |
+|---|---|
+| Our own small icon file (15 KB) replaces the full icon library (358 KB). | The site uses only a small part of the library. |
+| The form library loads when someone first uses a form. | Most visitors never open a form, so they should not wait for it. |
+| Scripts no longer block the page while it loads (`defer`). | The headline waited for them. |
+| Meta Pixel and Clarity start 1.5 seconds after loading, or at the first interaction. | They kept the phone busy while the page was drawing. Events that happen earlier are queued and sent later. |
+| Videos are compressed, and phones get a smaller hero video. The hero video starts after the page has loaded. | The hero video went from 23 MB to 12 MB, and to 4 MB on phones. |
+| Pictures are saved as WebP, with small versions of the team photos for small circles. | Smaller files with the same look. |
+| Browsers keep images, fonts and videos stored (`vercel.json`). | Returning visitors do not download them again. |
+| 639 unused style rules and the scripts of removed sections are deleted. | Less to download, and easier to maintain. |
+
+Local phone test (Lighthouse, middle of three runs, before the last section fixes):
+
+| | Before | After |
+|---|---|---|
+| Score | 66 | 81 |
+| Main content visible | 5.0 s | 2.8 s |
+| Page looks fully drawn | 1.9 s | 2.6 s |
+
+The last row got slower.
+
+### Good to know
+
+- **Tracking:** a visitor who leaves within about 1.5 seconds without touching the page may not be counted by Meta or Clarity.
+- **New icons:** an icon that is not in the `ICONS` list in `assets/js/core.js` will not show. Add it there first.
+- **Unchanged on purpose:** form fields, offer names, booking links, database tables and tracking event names.
+- **Not used:** a full restyle was tried and rejected, because it changed the style without improving the page.
+- This release includes the work from pull request 14.
+
+### Where the code is
+
+- Section fixes: end of `assets/css/site.css`, under "Polish pass" and "Section fixes".
+- Phone booking bar, scroll reveal and video start: the main script in `assets/js`.
+- Icons and form loading: `assets/js/core.js`.
+
+---
+
+## 25 December 2026: social links and new founder photo
+
+| What changed | Why |
+|---|---|
+| LinkedIn and Instagram links added. | Visitors had no link to the company pages. |
+| New photo of Hasan, on the same background as the rest of the team. | The team photos now look like one set. |
+
+---
+
+## How to publish
+
+1. Merge the change to `main`.
+2. Export `main` to an empty folder and deploy that folder to the `klarityops` project with the Vercel CLI. Pushing to `main` does not publish the site by itself at the moment.
+3. Check the live homepage, one form page and a phone view.
+4. To go back, promote the previous deployment in Vercel.
