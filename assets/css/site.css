@@ -2038,3 +2038,6 @@ p, li { text-wrap: pretty; }
     .story-facts li { font-size: 14px; max-width: 32%; } .story-facts b { font-size: 1.9rem; }
 }
 @media (max-width: 760px) { .plans { grid-template-columns: 1fr; gap: 14px; } .plans .plan h3 { min-height: 0; } .plans .plan .btn { margin-top: 0; } }
+/* Booking box after a coloured section: a gap, so the two do not touch */
+.sec-tint + #book-cta:not(.sec), .fit + #book-cta:not(.sec) { padding-top: 104px; }
+@media (max-width: 760px) { .sec-tint + #book-cta:not(.sec), .fit + #book-cta:not(.sec) { padding-top: 64px; } }
