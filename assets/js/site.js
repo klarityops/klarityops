@@ -37,8 +37,18 @@ const io = new IntersectionObserver((entries) => {
         // Anything above this point was scrolled past, even if a fast scroll or a jump link skipped it.
         reveals.splice(0, reveals.indexOf(e.target) + 1).forEach((el) => { el.classList.add('in'); io.unobserve(el); });
     });
-}, { rootMargin: '0px 0px 12% 0px' });   // starts just before the section is on screen, so nobody meets a blank area
+}, { rootMargin: '0px 0px -5% 0px' });   // starts as the block enters the screen, so the entrance is seen
 reveals.forEach((el) => io.observe(el));
+
+/* ---------------- Pictures that explain: play once, when they are properly on screen ---------------- */
+const playIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        e.target.classList.add('go');
+        playIO.unobserve(e.target);
+    });
+}, { threshold: 0.45 });
+document.querySelectorAll('[data-play]').forEach((el) => playIO.observe(el));
 
 /* ---------------- Count up ---------------- */
 const countIO = new IntersectionObserver((entries) => {
