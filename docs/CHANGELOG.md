@@ -6,6 +6,15 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: shorter Inbox Sweep access form
+
+| What changed | Why |
+|---|---|
+| Only email and role are required. First name, company and team size are optional, and role moved up next to email. | Fewer required fields means fewer people give up before they install. |
+| The Inbox Sweep privacy policy says those three are stored only if added. | It has to match the form. |
+
+---
+
 ## 28 December 2026: Inbox Sweep rule guides
 
 | What changed | Why |
