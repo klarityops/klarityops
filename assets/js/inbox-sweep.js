@@ -153,10 +153,7 @@
             buttonLabel.textContent = originalButtonLabel;
             note.textContent = 'We use these details to give you access and to understand who uses Inbox Sweep. We email you follow ups only if you tick the box.';
             form.querySelectorAll('[data-access-only]').forEach((el) => show(el));
-            ['first_name', 'company', 'team_size', 'role'].forEach((name) => {
-                form.elements[name].required = true;
-                form.elements[name].closest('.fg').querySelector('.opt')?.remove();
-            });
+            form.elements.role.required = true; // email and role only; name, company and team size stay optional
         }
 
         /** What to do next, for the device they are on. */
