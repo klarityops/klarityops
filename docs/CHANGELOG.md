@@ -6,6 +6,15 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: Inbox Sweep rule guides
+
+| What changed | Why |
+|---|---|
+| New page `/inbox-sweep/rules`: 8 short guides with pictures, 6 rules to copy, and which rule wins. Pictures are in `assets/sweep-rules/`. | People asked how to set up rules. The extension links here from 1.1.8, so keep this address and the `#examples` and `#team` links working. |
+| The product page links to it from the "For teams" section. | So people can see how rules work before they install. |
+
+---
+
 ## 28 December 2026: Inbox Sweep policy matches 1.1.8
 
 | What changed | Why |
