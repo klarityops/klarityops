@@ -6,6 +6,15 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: Inbox Sweep feedback form in the privacy policy
+
+| What changed | Why |
+|---|---|
+| The Inbox Sweep policy describes feedback as a form with a Send button: what is sent, where it is kept, and how to have it deleted. | From version 1.1.8 the extension has its own form instead of opening an email draft. |
+| "Your data" on the product page says what we get: the access form and any feedback you send. | It has to stay true once feedback is sent from the extension. |
+
+---
+
 ## 28 December 2026: the form database stays awake
 
 | What changed | Why |
