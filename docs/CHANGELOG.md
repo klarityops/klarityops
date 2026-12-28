@@ -6,6 +6,16 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: the form database stays awake
+
+| What changed | Why |
+|---|---|
+| A small job reads from the form database three times a day (`.github/workflows/keep-database-awake.yml`). It never writes. It fails, and GitHub emails, when the database does not answer. | Supabase pauses free projects after about a week of low activity. It had paused, so forms relied on their backup copy. |
+
+No page changed. If this repository gets no commits for 60 days, GitHub turns scheduled jobs off: switch it back on under Actions.
+
+---
+
 ## 28 December 2026: privacy and form safety
 
 | What changed | Why |
