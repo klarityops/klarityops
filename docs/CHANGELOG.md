@@ -6,6 +6,14 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: Inbox Sweep policy matches 1.1.8
+
+| What changed | Why |
+|---|---|
+| The policy names every app detail feedback can include, and the last run result kept in Chrome. | It has to match the extension before 1.1.8 goes to the store. |
+
+---
+
 ## 28 December 2026: Inbox Sweep feedback form in the privacy policy
 
 | What changed | Why |
