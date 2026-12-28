@@ -152,7 +152,15 @@
 .is-done { text-align: center; padding: 12px 0; }
 .is-done-ic { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; }
 .is-done-ic .lucide { width: 28px; height: 28px; }
-.is-done h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.is-done h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; }
+.is-done .btn-block { margin-top: 18px; }
+.is-done .btn-ghost, .is-done .btn-ghost:hover { margin-top: 10px; box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.is-done-copy { margin: 14px 0 0; overflow-wrap: anywhere; }
+.is-steps { list-style: none; counter-reset: step; text-align: left; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.is-steps li { counter-increment: step; position: relative; padding-left: 42px; line-height: 1.5; }
+.is-steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%; background: #EEF3FF; color: #2447CC; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+.is-steps b { color: var(--ink); }
+.is-link-field { width: 100%; margin-top: 10px; font-size: 16px; }
 
 .is-reasons { display: grid; gap: 12px; max-width: 620px; margin: 36px auto 0; }
 .is-reason { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-radius: 14px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); font-weight: 700; font-size: 17px; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }

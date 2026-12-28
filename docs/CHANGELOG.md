@@ -6,6 +6,19 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: Inbox Sweep, after the form
+
+| What changed | Why |
+|---|---|
+| The done screen shows three steps: add, pin, open your Asana Inbox. | People had a button and no idea what came next. |
+| On phones and in other browsers, it says where to open it, with Copy link and Email it to myself. | The extension only installs in Chrome on a computer, so the old button was a dead end there. |
+| A save that takes longer than 8 seconds moves on to the backup copy. | Nobody waits on a slow database. |
+| Ready for a welcome email. Off until `WELCOME_EMAIL_URL` is set in `assets/js/inbox-sweep.js`. | The page only mentions an email when one is sent. |
+
+---
+- The intro line asking for details no longer stays on screen after the form is sent.
+- Copy and mail icons added to the icon set. The second headline on the product page no longer repeats the first.
+
 ## 28 December 2026: privacy and form safety
 
 | What changed | Why |

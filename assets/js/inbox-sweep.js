@@ -12,6 +12,11 @@
     const CHROME_STORE_LINK = 'https://chromewebstore.google.com/detail/inbox-sweep-by-klarityops/acgcaolfkinlkmflkneenddbcmimmhib?utm_source=klarityops.com&utm_medium=website';
     const ACCESS_FORM_LINK = '/inbox-sweep/report?access=1';
 
+    // Web app link of the welcome email script (kept in the inbox-sweep repo, folder welcome-email).
+    // While empty, no email is sent and the page does not mention one.
+    const WELCOME_EMAIL_URL = '';
+    const SAVE_TIMEOUT_MS = 8000;
+
     // Values the extension adds to its links. Kept for the browser session
     // so they survive a click from the product page to the report page.
     const PARAM_KEYS = ['utm_source', 'utm_medium', 'v'];
@@ -28,7 +33,8 @@
     /** Runs a Supabase call and reports only whether it worked. */
     async function save(label, request) {
         try {
-            const { error } = await request();
+            const timeout = new Promise((_, reject) => { setTimeout(() => reject(new Error('timed out')), SAVE_TIMEOUT_MS); });
+            const { error } = await Promise.race([request(), timeout]);
             if (!error) return true;
             console.error(`${label} failed:`, error);
         } catch (err) {
@@ -51,6 +57,27 @@
             console.error('Backup copy failed:', err);
             return false;
         }
+    }
+
+    /** Asks the welcome email script to send the install link. True means the request left the browser. */
+    function sendWelcomeEmail(lead) {
+        if (!WELCOME_EMAIL_URL) return false;
+        try {
+            const { email, first_name, company, team_size, role, marketing_consent, utm_source } = lead;
+            const body = JSON.stringify({ email, first_name, company, team_size, role, marketing_consent, utm_source });
+            return navigator.sendBeacon(WELCOME_EMAIL_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+        } catch (err) {
+            console.error('Welcome email request failed:', err);
+            return false;
+        }
+    }
+
+    /** 'ready' = Chrome or another Chromium browser on a computer, 'browser' = other browser, 'phone' = phone or tablet. */
+    function device() {
+        const ua = navigator.userAgent;
+        const tabletAsMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+        if (navigator.userAgentData?.mobile || tabletAsMac || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return 'phone';
+        return /Chrome\/|Chromium\//.test(ua) ? 'ready' : 'browser';
     }
 
     function readParams() {
@@ -132,11 +159,48 @@
             });
         }
 
-        const showDone = () => {
+        /** What to do next, for the device they are on. */
+        const showNextStep = (email, emailed) => {
+            const where = device();
+            show($('is-report-intro'), false); // it asks for details they have just given
+            doneTitle.textContent = 'Your install link is ready.';
+            installLink.href = CHROME_STORE_LINK;
+            show(installLink, where === 'ready');
+            show($('is-steps'), where === 'ready');
+            show($('is-elsewhere'), where !== 'ready');
+            if (where !== 'ready') {
+                doneTitle.textContent = where === 'phone' ? 'Now open it on your computer.' : 'Now open it in Chrome.';
+                $('is-elsewhere-copy').textContent = where === 'phone'
+                    ? 'Inbox Sweep works in Chrome on a computer, not on phones. Send yourself the link and install it there.'
+                    : 'Inbox Sweep works in Chrome. Copy the link and paste it into a Chrome window.';
+                const subject = encodeURIComponent('Install Inbox Sweep');
+                const body = encodeURIComponent(`Open this in Chrome on your computer:\n${CHROME_STORE_LINK}`);
+                $('is-self-email').href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+                show($('is-self-email'), !emailed);
+            }
+            if (emailed) {
+                $('is-emailed-to').textContent = email;
+                show($('is-emailed'));
+            }
+        };
+
+        $('is-copy-link').addEventListener('click', async () => {
+            const label = $('is-copy-label');
+            try {
+                await navigator.clipboard.writeText(CHROME_STORE_LINK);
+                label.textContent = 'Link copied';
+            } catch {
+                const field = $('is-link-field'); // clipboard blocked: show the link so they can copy it by hand
+                field.value = CHROME_STORE_LINK;
+                show(field);
+                field.select();
+                label.textContent = 'Copy the link below';
+            }
+        });
+
+        const showDone = (lead) => {
             if (accessMode) {
-                doneTitle.textContent = 'Your install link is ready.';
-                installLink.href = CHROME_STORE_LINK;
-                show(installLink, Boolean(CHROME_STORE_LINK));
+                showNextStep(clip(form.elements.email.value, MAX.email) || '', Boolean(lead && sendWelcomeEmail(lead)));
             } else {
                 doneTitle.textContent = "You're in. We'll email you when the first report is ready.";
             }
@@ -173,7 +237,7 @@
                 // If the main save fails, keep a backup copy. A second failure still shows the link: a save must never block the install.
                 if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead))
                     || backup('Inbox Sweep access', contact, `Role: ${lead.role} | Follow ups: ${lead.marketing_consent ? 'yes' : 'no'}`)
-                    || ++failures >= 2) { showDone(); return; }
+                    || ++failures >= 2) { showDone(lead); return; }
             } else {
                 const row = {
                     ...contact,
