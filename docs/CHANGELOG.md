@@ -6,6 +6,25 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 28 December 2026: privacy and form safety
+
+| What changed | Why |
+|---|---|
+| Clarity and the Meta Pixel load only after the visitor presses Accept. "Cookie settings" in the footer reopens the choice. | Visitors decide before anything tracks them. |
+| New page `/privacy`, linked in every footer and under every form. | The site collects form details, so it needs its own policy. |
+| "We never share your details" is now a link to the policy. | We use other companies to store and book, so the old line was not accurate. |
+| Inbox Sweep policy covers the uninstall page, where forms are stored and for how long. | It has to match what the pages do. |
+| The Supabase client is served from this site (`assets/js/vendor`). | One less outside script. |
+| Inbox Sweep forms keep a backup copy if the main save fails. | No sign up gets lost. |
+| A tagged link replaces all earlier campaign tags. | One lead no longer mixes two visits. |
+| Spam trap on the booking, template and guide forms. Basic browser protection headers. www goes to klarityops.com. | Standard hygiene. |
+
+**Expect lower numbers in Meta and Clarity:** they now count only visitors who accept.
+
+To update the Supabase client: put the new file in `assets/js/vendor` and change `SRC` in `assets/js/core.js`.
+
+---
+
 ## 27 December 2026: pictures, icons and motion
 
 Rule for motion: it plays once, explains something, and stops. People who turn on "Reduce motion" see the finished picture straight away.

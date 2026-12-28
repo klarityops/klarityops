@@ -444,8 +444,8 @@ function handleOfferChange(nextOffer) {
     document.getElementById('selectedOfferDisplay').value = normalizedOffer;
     const loom = normalizedOffer === 'Free Loom';
     submitBtn.textContent = loom ? 'Send me my Loom' : 'Continue to pick a time';
-    const note = document.querySelector('#klarity-intake .form-note');
-    if (note) note.lastChild.textContent = loom ? ' 30 seconds. No call needed: the video lands in your inbox within 2 working days.' : ' 30 seconds. Next you pick a time. We never share your details.';
+    const note = document.getElementById('bk-note');
+    if (note) note.textContent = loom ? '30 seconds. No call needed: the video lands in your inbox within 2 working days.' : '30 seconds. Next you pick a time.';
 }
 
 function setBookingContext(source, offer) {
@@ -550,6 +550,7 @@ function showLoomThanks(addr) {
 async function submitForm(e) {
     e.preventDefault();
     if (!validateStep(currentFormStep)) return;
+    if (document.getElementById('bk-hp')?.value) { closeBookingModal(); return; }   // spam trap: nothing is saved
 
     const originalText = submitBtn.textContent;
     submitBtn.textContent = 'Submitting…';
@@ -808,6 +809,7 @@ document.querySelectorAll('.art').forEach((art) => {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
+        if (document.getElementById('kit-hp')?.value) { closeKitModal(); return; }   // spam trap
         btn.disabled = true; btn.textContent = 'Saving…'; err.hidden = true;
         const role = document.getElementById('kit-role').value;
         const row = Object.assign({
@@ -896,6 +898,7 @@ document.querySelectorAll('.art').forEach((art) => {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
+        if (document.getElementById('gd-hp')?.value) { window.location.href = next; return; }   // spam trap
         const label = btn.innerHTML;
         btn.disabled = true; btn.textContent = 'Saving…'; err.hidden = true;
         const row = Object.assign({

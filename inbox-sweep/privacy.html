@@ -15,10 +15,13 @@
             let store;
             try { store = window.localStorage; } catch (e) { return; }
             const params = new URLSearchParams(window.location.search);
-            ATTR_KEYS.forEach(function (k) {
-                const v = params.get(k);
-                if (v) store.setItem('attr_' + k, v);
-            });
+            // A tagged link replaces every earlier tag, so one lead never mixes two visits.
+            if (ATTR_KEYS.some(function (k) { return params.get(k); })) {
+                ATTR_KEYS.forEach(function (k) {
+                    const v = params.get(k);
+                    if (v) store.setItem('attr_' + k, v); else store.removeItem('attr_' + k);
+                });
+            }
             if (!store.getItem('attr_first_landing')) {
                 store.setItem('attr_first_landing', window.location.href);
                 store.setItem('attr_referrer', document.referrer || 'direct');
@@ -164,7 +167,7 @@
     <main id="main-content" class="is-main">
         <article class="is-doc is-narrow">
             <h1>Inbox Sweep by KlarityOps: Privacy Policy</h1>
-            <p class="is-updated">Last updated: 16 December 2026 (v1.1.7)</p>
+            <p class="is-updated">Last updated: 28 December 2026 (v1.1.7)</p>
             <p>Inbox Sweep is a Chrome extension that archives automation noise in your Asana Inbox. It is made by KlarityOps and is not affiliated with or endorsed by Asana, Inc.</p>
             <h2>What it reads</h2>
             <ul>
@@ -192,11 +195,15 @@
                 <li>When you uninstall, Chrome opens a short page on klarityops.com. The address includes only the extension version.</li>
             </ul>
             <h2>Website access form</h2>
-            <p>If you submit the Inbox Sweep access form, KlarityOps stores your work email, first name, company, team size and role, whether you asked for follow ups, and how you reached the site (campaign tags, referring page and first page visited). We use these details to give you the install link, to understand who uses Inbox Sweep and to find businesses our consulting could help. We send follow up emails only if you tick the box, and you can unsubscribe anytime. Access requests are kept until manually deleted. To see or delete yours, email <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>.</p>
+            <p>If you submit the Inbox Sweep access form, KlarityOps stores your work email, first name, company, team size and role, whether you asked for follow ups, and how you reached the site (campaign tags, referring page and first page visited). We use these details to give you the install link, to understand who uses Inbox Sweep and to find businesses our consulting could help. We send follow up emails only if you tick the box, and you can unsubscribe anytime.</p>
             <h2>Weekly report sign up</h2>
             <p>If you sign up for the weekly report, we store your email and any details you add, with campaign tags, page address, referring page and browser type. We use them to send the report. Unsubscribe anytime by replying or emailing us.</p>
+            <h2>Uninstall page</h2>
+            <p>If you pick a reason on the uninstall page, we store the reason, the extension version and your browser type. If you add a comment or your email, we store those too, and use the email only to reply.</p>
             <h2>Website analytics</h2>
-            <p>The product page and the sign up forms use Microsoft Clarity (page use and session recordings) and the Meta Pixel (ad measurement), which set cookies. The extension itself uses neither.</p>
+            <p>The product page and the sign up forms can use Microsoft Clarity (page use and session recordings) and the Meta Pixel (ad measurement), which set cookies. They load only if you accept them, and you can change your choice under Cookie settings at the bottom of any page. The extension itself uses neither.</p>
+            <h2>Who stores form details, and for how long</h2>
+            <p>Forms on klarityops.com are stored with Supabase (our database). If a save there fails, a backup copy goes to our Google Sheet. The website is hosted by Vercel. These companies may process data outside your country. We keep form details until you ask us to delete them or we no longer need them. You can ask to see, correct or delete yours, or object to how we use them, at <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>. More in the <a href="/privacy">KlarityOps website privacy policy</a>.</p>
             <h2>How data is used</h2>
             <p>Inbox data from the extension is used only to show and run your Inbox cleanup. We do not sell or share it, use it for ads, or use it for credit or lending decisions. We follow the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
             <h2>Your choices</h2>
@@ -218,7 +225,7 @@
                 <div><h4>Get in touch</h4><a href="mailto:hello@klarityops.com">hello@klarityops.com</a><a href="/book.html">Book a free 20 min call</a><a href="/roadmap.html">Roadmap</a><a href="https://hasan-ijaz-portfolio.vercel.app/" target="_blank" rel="noopener">Founder portfolio <i data-lucide="arrow-up-right"></i></a></div>
             </div>
             <div class="is-foot"><span>Inbox Sweep works with Asana. It is made by KlarityOps and is not affiliated with or endorsed by Asana, Inc.</span><span>Support: <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a> · <a href="/inbox-sweep/privacy">Inbox Sweep privacy policy</a></span></div>
-            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
+            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="foot-legal"><a href="/privacy">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
         </div>
     </footer>
 
@@ -253,6 +260,7 @@
             </div>
             <div class="mp-body">
                 <form id="kit-form" novalidate>
+                    <div class="hp" aria-hidden="true"><input type="text" id="kit-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
                     <div class="fgrid">
                         <div class="fg"><label for="kit-fullname">Full name</label><input type="text" id="kit-fullname" required placeholder="Jane Doe" autocomplete="name"></div>
                         <div class="fg"><label for="kit-mail">Work email</label><input type="email" id="kit-mail" required placeholder="jane@brand.com" autocomplete="email"></div>
@@ -264,7 +272,7 @@
                     </div>
                     <p id="kit-err" class="kit-err" hidden>Something went wrong. Please try again in a minute.</p>
                     <button type="submit" id="kit-submit" class="btn btn-block">Get every free template</button>
-                    <p class="form-note"><i data-lucide="lock"></i>One form opens every template. We never share your details.</p>
+                    <p class="form-note"><i data-lucide="lock"></i><span>One form opens every template. <a href="/privacy">How we use your details</a>.</span></p>
                 </form>
                 <div id="kit-done" class="loom-thanks" hidden>
                     <span class="lt-ic"><i data-lucide="check"></i></span>
@@ -289,6 +297,7 @@
             </div>
             <div class="mp-body">
                 <form id="klarity-intake" class="bk-form" onsubmit="submitForm(event)">
+                    <div class="hp" aria-hidden="true"><input type="text" id="bk-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
                     <input type="hidden" id="ctaSource" value="general_cta">
                     <input type="hidden" id="selectedOffer" value="Free 20-min call">
                     <input type="hidden" id="originOffer" value="Free 20-min call">
@@ -338,7 +347,7 @@
                             <button type="submit" id="submitBtn" class="btn btn-block">Continue to pick a time <i data-lucide="arrow-right"></i></button>
                         </div>
                     </div>
-                    <p class="form-note"><i data-lucide="lock"></i>30 seconds. Next you pick a time. We never share your details.</p>
+                    <p class="form-note"><i data-lucide="lock"></i><span><span id="bk-note">30 seconds. Next you pick a time.</span> <a href="/privacy">How we use your details</a>.</span></p>
                 </form>
             </div>
         </div>

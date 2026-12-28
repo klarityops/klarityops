@@ -2102,3 +2102,16 @@ p, li { text-wrap: pretty; }
 @keyframes mDrop { from { opacity: 0; transform: translateY(-.5em); } }
 /* The review card sits above the film, so it never covers a graphic inside it */
 @media (min-width: 1041px) { .hf-r1 { top: auto; bottom: calc(100% - 4px); } }
+
+/* ---------------- Cookie choice, legal links, spam trap ---------------- */
+.ck { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 180; width: min(440px, calc(100vw - 40px)); background: #fff; color: var(--text); border: 1px solid var(--line-2); border-radius: var(--r-card); padding: 20px; box-shadow: 0 24px 48px -20px rgba(10, 26, 63, .35); font-size: 15px; line-height: 1.5; }
+.ck p { margin: 0; }
+.ck a, .form-note a, .gd-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ck-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.ck-b .btn { width: 100%; justify-content: center; }
+.foot-legal { display: inline-flex; gap: 18px; }
+.foot-legal a, .foot-legal button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.foot-legal a:hover, .foot-legal button:hover { color: #fff; }
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 760px) { .ck { left: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100vw - 20px); } }
+@media print { .ck { display: none; } }

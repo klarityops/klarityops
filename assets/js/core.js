@@ -1,7 +1,8 @@
 /* Loaded before site.js on every page.
    1. Icons: only the Lucide icons this site uses (v0.469.0, ISC licence), not the full 350 KB library.
       Using a new data-lucide name? Add its paths to ICONS, or it will show nothing and log a warning.
-   2. sb: loads the Supabase client on the first form touch instead of on every page view. */
+   2. sb: loads the Supabase client on the first form touch instead of on every page view.
+   3. Cookie choice: Clarity and the Meta Pixel load only after the visitor accepts. */
 const ICONS = {
     "archive": "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>",
     "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>",
@@ -97,7 +98,7 @@ window.lucide = {
 /* Same calls as the real client for what the forms use: sb.from(t).insert(row) and sb.rpc(name, args).
    If the library cannot load, the call rejects and each form falls back as it did before. */
 const sb = (() => {
-    const SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0';
+    const SRC = '/assets/js/vendor/supabase-2.121.0.js';   // our own copy, so no outside site can change the forms
     let client = null;
     const load = () => client || (client = new Promise((resolve, reject) => {
         const s = document.createElement('script');
@@ -111,4 +112,44 @@ const sb = (() => {
         from: (table) => ({ insert: async (row) => (await load()).from(table).insert(row) }),
         rpc: async (name, args) => (await load()).rpc(name, args)
     };
+})();
+
+/* Cookie choice. Saved as ko_consent = yes | no in this browser.
+   The page head sets window.koLoadTrackers, which does nothing until the answer is yes. */
+(() => {
+    const KEY = 'ko_consent';
+    const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    const write = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* private mode: ask again next time */ } };
+    const hasTrackers = typeof window.koLoadTrackers === 'function';
+    let bar = null, from = null;
+
+    function clearCookies() {
+        const host = location.hostname, root = host.split('.').slice(-2).join('.');
+        ['_fbp', '_fbc', '_clck', '_clsk'].forEach((n) => ['', '; domain=' + host, '; domain=.' + root]
+            .forEach((d) => { document.cookie = n + '=; path=/; max-age=0' + d; }));
+    }
+    function close() { bar?.remove(); bar = null; from?.focus?.(); from = null; }
+    function choose(v) {
+        const was = read();
+        write(v);
+        close();
+        if (v === 'yes') { if (hasTrackers) window.koLoadTrackers(); return; }
+        clearCookies();
+        if (was === 'yes' && hasTrackers) location.reload();   // stops what is already running on this page
+    }
+    function ask(opener) {
+        if (bar) return;
+        from = opener || null;
+        bar = document.createElement('section');
+        bar.className = 'ck';
+        bar.setAttribute('aria-label', 'Cookie choice');
+        bar.innerHTML = '<p>We use Microsoft Clarity and the Meta Pixel to see how the site is used and to measure our ads. They load only if you accept. <a href="/privacy">Privacy policy</a></p>'
+            + '<div class="ck-b"><button type="button" class="btn btn-ghost" data-v="no">Decline</button><button type="button" class="btn" data-v="yes">Accept</button></div>';
+        bar.addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) choose(b.dataset.v); });
+        document.body.appendChild(bar);
+        if (opener) bar.querySelector('button').focus();
+    }
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-cookie-settings]'); if (b) ask(b); });
+    // A browser that sends "do not sell or share" has already answered.
+    if (hasTrackers && !read() && !navigator.globalPrivacyControl) ask();
 })();
