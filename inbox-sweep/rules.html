@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- ================= Ad attribution capture =================
+         Persists gclid / fbclid / UTMs from the first landing so every lead row
+         can be matched back to the exact ad click. Do not remove.            -->
+    <script>
+        (function captureAttribution() {
+            const ATTR_KEYS = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'
+            ];
+            let store;
+            try { store = window.localStorage; } catch (e) { return; }
+            const params = new URLSearchParams(window.location.search);
+            // A tagged link replaces every earlier tag, so one lead never mixes two visits.
+            if (ATTR_KEYS.some(function (k) { return params.get(k); })) {
+                ATTR_KEYS.forEach(function (k) {
+                    const v = params.get(k);
+                    if (v) store.setItem('attr_' + k, v); else store.removeItem('attr_' + k);
+                });
+            }
+            if (!store.getItem('attr_first_landing')) {
+                store.setItem('attr_first_landing', window.location.href);
+                store.setItem('attr_referrer', document.referrer || 'direct');
+            }
+        })();
+
+        // Returns only keys that exist as columns on public.leads.
+        function getAttribution() {
+            const keys = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+                'first_landing', 'referrer'
+            ];
+            const out = {};
+            try {
+                keys.forEach(function (k) { out[k] = window.localStorage.getItem('attr_' + k) || null; });
+            } catch (e) {
+                keys.forEach(function (k) { out[k] = null; });
+            }
+            return out;
+        }
+    </script>
+
+    <title>Inbox Sweep: how to set up rules</title>
+    <meta name="description" content="Short guides for the Inbox Sweep rule book: keep a person, quiet a project, test a rule, set a schedule and share one rule book with your team.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="KlarityOps">
+    <meta name="theme-color" content="#0A1A3F">
+    <link rel="canonical" href="https://klarityops.com/inbox-sweep/rules">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KlarityOps">
+    <meta property="og:title" content="Inbox Sweep: how to set up rules">
+    <meta property="og:description" content="Short guides for the Inbox Sweep rule book: keep a person, quiet a project, test a rule, set a schedule and share one rule book with your team.">
+    <meta property="og:url" content="https://klarityops.com/inbox-sweep/rules">
+    <meta property="og:image" content="https://klarityops.com/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Inbox Sweep: how to set up rules">
+    <meta name="twitter:description" content="Short guides for the Inbox Sweep rule book: keep a person, quiet a project, test a rule, set a schedule and share one rule book with your team.">
+    <meta name="twitter:image" content="https://klarityops.com/og-image.jpg">
+
+    <link rel="preload" href="/assets/fonts/CabinetGrotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/Satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/inbox-sweep.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="nav" id="site-nav-wrap">
+        <div class="wrap">
+            <a href="/" class="logo" aria-label="KlarityOps home"><img src="/assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <nav class="nav-links" aria-label="Primary">
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="tools-menu">Free tools <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-3" id="tools-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Checks and calculators</span>
+                            <a class="mg-l" href="/founder-dependency-check.html">Founder dependency check</a>
+                            <a class="mg-l" href="/weekly-scorecard.html">Weekly founder scorecard</a>
+                            <a class="mg-l" href="/priorities-bridge.html">Priorities bridge</a>
+                            <a class="mg-l" href="/ai-readiness-check.html">AI readiness check</a>
+                            <a class="mg-l" href="/meeting-cost-calculator.html">Meeting cost calculator</a>
+                            <a class="mg-all" href="/tools.html">All free tools</a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">Template kits</span>
+                            <a class="mg-l" href="/tools.html#kits">Product launch template</a>
+                            <a class="mg-l" href="/tools.html#kits">Weekly ops meeting agenda</a>
+                            <a class="mg-l" href="/tools.html#kits">One page SOP template</a>
+                            <a class="mg-l" href="/tools.html#kits">30 day onboarding checklist</a>
+                            <a class="mg-l" href="/tools.html#kits">Inventory reorder tracker</a>
+                            <a class="mg-all" href="/tools.html#kits">All 12 kits</a>
+                        </div>
+                        <a class="mg-feat" href="/founder-dependency-check.html">
+                            <small>Start here · 2 minutes</small>
+                            <b>How much of your business still runs through you?</b>
+                            <span>12 yes or no questions. No sign up. Your answers stay in your browser.</span>
+                            <em>Run the check <i data-lucide="arrow-right"></i></em>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="builds-menu">Builds <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-2" id="builds-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">What we build</span>
+                            <a href="/asana.html"><span class="dd-ic asana"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="27" r="18" fill="#F06A6A"/><circle cx="23" cy="72" r="18" fill="#F06A6A"/><circle cx="77" cy="72" r="18" fill="#F06A6A"/></svg></span><span><b>Asana builds</b><small>Your operating system, built in Asana</small></span></a>
+                            <a href="/clickup.html"><span class="dd-ic clickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l3.2-2.5c1.6 2.1 3.2 3.1 4.9 3.1s3.2-1 4.8-3.1l3.2 2.5c-2.3 3-5 4.5-8 4.5s-5.8-1.5-8.1-4.5z" fill="#7B68EE"/><path d="M12 7.3l-5.3 4.5L4.6 9.4 12 3l7.4 6.4-2.1 2.4z" fill="#FF02F0"/></svg></span><span><b>ClickUp builds</b><small>Your operating system, built in ClickUp</small></span></a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">How we work</span>
+                            <a class="mg-l" href="/#system">How it works</a>
+                            <a class="mg-l" href="/#engagement">Pricing</a>
+                            <a class="mg-l" href="/roadmap.html">Roadmap</a>
+                            <a class="mg-l" href="/faq.html">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="cases-menu">Case studies <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-1" id="cases-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Client work</span>
+                            <a class="mg-l" href="/case-pridola.html">Pridola<small>The weekly status meeting was deleted</small></a>
+                            <a class="mg-l" href="/case-solawave.html">Solawave<small>Three teams, one operating model</small></a>
+                            <a class="mg-l" href="/case-black-and-black.html">Black and Black<small>Delivery on stage gates</small></a>
+                            <a class="mg-all" href="/case-studies.html">All case studies and reviews</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/team.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <a class="btn btn-sm" href="/book.html">Book a free 20 min call</a>
+                <button id="mobile-nav-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav-panel" class="mnav" hidden>
+        <div class="mnav-top">
+            <a href="/" class="logo"><img src="/assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <button class="x-btn" type="button" onclick="closeMobileNav()" aria-label="Close menu"><i data-lucide="x"></i></button>
+        </div>
+        <span class="ml-group">Free tools</span>
+        <a class="ml ml-sub" href="/tools.html" onclick="closeMobileNav()">All free tools <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/founder-dependency-check.html" onclick="closeMobileNav()">Founder dependency check <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/tools.html#kits" onclick="closeMobileNav()">Template kits <i data-lucide="arrow-right"></i></a>
+        <span class="ml-group">Builds</span>
+        <a class="ml ml-sub" href="/asana.html" onclick="closeMobileNav()">Asana builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/clickup.html" onclick="closeMobileNav()">ClickUp builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#system" onclick="closeMobileNav()">How it works <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#engagement" onclick="closeMobileNav()">Pricing <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="/case-studies.html" onclick="closeMobileNav()">Case studies <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="/team.html" onclick="closeMobileNav()">About <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-block" href="/book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <main id="main-content" class="is-main">
+        <div class="wrap isr">
+            <header class="isr-head">
+                <span class="label"><i></i>Inbox Sweep guides</span>
+                <h1 class="h2">Set up your rules in <span class="hl">a few minutes.</span></h1>
+                <p class="sub">Short steps with pictures from the real rule book. Pick the one you need.</p>
+                <nav class="isr-nav" aria-label="Guides"><a href="#switches">Pick what is noise</a><a href="#keep">Keep a person</a><a href="#keep-rule">Keep rule</a><a href="#test">Test a rule</a><a href="#project">Quiet a project</a><a href="#bots">Name your bots</a><a href="#schedule">Schedule</a><a href="#team">Share with your team</a><a href="#examples">Rules to copy</a></nav>
+            </header>
+                <section class="isr-g" id="switches" aria-labelledby="switches-t">
+                    <div class="isr-c">
+                        <h2 id="switches-t">Pick what counts as noise</h2>
+                        <p>Most people only need this one. It works from the first minute.</p>
+                        <ol><li>Click the Inbox Sweep icon, then <b>Open rule book</b>.</li><li>Under <b>General rules</b>, leave the first ones on.</li><li>Turn off anything you still want to see.</li></ol>
+                        <p class="isr-tip">The number on the right is how many notifications each rule would archive now.</p>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/general-rules.webp" width="536" height="564" loading="lazy" alt="General rules list with switches and a count next to each one"></figure>
+                </section>
+                <section class="isr-g" id="keep" aria-labelledby="keep-t">
+                    <div class="isr-c">
+                        <h2 id="keep-t">Keep everything from one person</h2>
+                        <p>For your manager, your biggest client or anyone you never want to miss.</p>
+                        <ol><li>Go to <b>Always keep activity from</b>.</li><li>Type their name as Asana shows it. One name per line.</li><li>Done. It saves by itself.</li></ol>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/always-keep.webp" width="536" height="171" loading="lazy" alt="Always keep activity from box with two names, one per line"></figure>
+                </section>
+                <section class="isr-g" id="keep-rule" aria-labelledby="keep-rule-t">
+                    <div class="isr-c">
+                        <h2 id="keep-rule-t">Keep only part of what they do</h2>
+                        <p>A Keep rule lets you combine a person with a project, a task name or a word.</p>
+                        <ol><li>Under <b>Add a rule</b>, give it a name.</li><li>Set <b>Do this</b> to <b>Always keep it</b>.</li><li>Set <b>From</b> to <b>These people</b> and type the name.</li><li>Add a project or task name if you want it narrower, then <b>Save rule</b>.</li></ol>
+                        <p class="isr-tip">Keep rules always win over Archive rules.</p>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/keep-rule.webp" width="536" height="496" loading="lazy" alt="Add a rule form set to always keep activity from Maya P."></figure>
+                </section>
+                <section class="isr-g" id="test" aria-labelledby="test-t">
+                    <div class="isr-c">
+                        <h2 id="test-t">Archive by a word, and test it first</h2>
+                        <p>Good for reminders and other messages that always use the same words.</p>
+                        <ol><li>Scan your Inbox from the toolbar popup.</li><li>Set <b>Do this</b> to <b>Archive it</b> and <b>From</b> to <b>Asana rules and bots</b>.</li><li>Type the word in <b>Comment text contains</b>.</li><li>Press <b>Test on my Inbox</b>. It shows what matches and moves nothing.</li><li>Happy with it? Press <b>Save rule</b>.</li></ol>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/test-rule.webp" width="536" height="490" loading="lazy" alt="Add a rule form with the word reminder and a test result of 5 notifications on 5 items"></figure>
+                </section>
+                <section class="isr-g" id="project" aria-labelledby="project-t">
+                    <div class="isr-c">
+                        <h2 id="project-t">Quiet one busy project</h2>
+                        <p>For a project you follow but rarely need to act on.</p>
+                        <ol><li>Set <b>Do this</b> to <b>Archive it</b>.</li><li>Type part of the name in <b>Project name contains</b>. “Amazon” also catches “Amazon ads”.</li><li>Press <b>Save rule</b>, then scan again from the popup.</li><li>Check the number under <b>Archiving now</b>.</li></ol>
+                        <p class="isr-tip">Tags, approval requests and assignments in that project still stay, unless you switched on the assignments rule.</p>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/rule-counts.webp" width="536" height="188" loading="lazy" alt="Two custom rules. Quiet the Amazon project is archiving 8 now"></figure>
+                </section>
+                <section class="isr-g" id="bots" aria-labelledby="bots-t">
+                    <div class="isr-c">
+                        <h2 id="bots-t">Tell it who your bots are</h2>
+                        <p>Zapier, Make or a shared login can look like a person to Inbox Sweep.</p>
+                        <ol><li>Go to <b>Bots and integrations</b>.</li><li>Type the account name as Asana shows it. One per line.</li><li>Only add accounts no person types from.</li></ol>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/bots-list.webp" width="536" height="213" loading="lazy" alt="Bots and integrations box with Zapier Bot and Make Sync"></figure>
+                </section>
+                <section class="isr-g" id="schedule" aria-labelledby="schedule-t">
+                    <div class="isr-c">
+                        <h2 id="schedule-t">Let it run by itself</h2>
+                        <p>Do a few runs by hand first, so you trust what it picks.</p>
+                        <ol><li>Go to <b>Schedule and safety</b>.</li><li>Tick <b>Archive automatically</b> and pick how often.</li><li>Tick <b>Daily “Needs you” summary</b> if you want one reminder a day.</li></ol>
+                        <p class="isr-tip">It runs while Chrome is open. You can undo any of the last 5 runs.</p>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/schedule.webp" width="536" height="275" loading="lazy" alt="Schedule and safety settings with automatic archiving every 30 minutes and a daily summary at 9 am"></figure>
+                </section>
+                <section class="isr-g" id="team" aria-labelledby="team-t">
+                    <div class="isr-c">
+                        <h2 id="team-t">Share one rule book with your team</h2>
+                        <p>One person sets it up. Everyone else imports the file.</p>
+                        <ol><li>Name it under <b>Share with your team</b>, then press <b>Export rule book</b>.</li><li>Send the file to your team.</li><li>They press <b>Import rule book</b>, check the summary and press <b>Replace my rules</b>.</li></ol>
+                        <p class="isr-tip">Importing replaces their rules, keep list, bots list and run limit. Their schedule stays as it is.</p>
+                    </div>
+                    <figure><img src="/assets/sweep-rules/share-rule-book.webp" width="536" height="339" loading="lazy" alt="Import summary for a rule book called Marketing team, with a Replace my rules button"></figure>
+                </section>
+                <section class="isr-ex" id="examples" aria-labelledby="examples-t">
+                    <h2 id="examples-t">6 rules to copy</h2>
+                    <p>Fill in the form exactly like this, then change the words to yours.</p>
+                    <div class="isr-cards"><article><span class="isr-tag k">Always keep it</span><h3>Never miss a client</h3><p>Project name contains: the client’s name</p></article><article><span class="isr-tag k">Always keep it</span><h3>Keep money talk</h3><p>Item name contains: invoice</p></article><article><span class="isr-tag k">Always keep it</span><h3>Keep launch week loud</h3><p>Project name contains: launch</p></article><article><span class="isr-tag">Archive it</span><h3>Quiet a busy project</h3><p>Project name contains: Amazon</p></article><article><span class="isr-tag">Archive it</span><h3>Hide finished meetings</h3><p>Activity: Completed or reopened. Item name contains: weekly sync</p></article><article><span class="isr-tag">Archive it</span><h3>Clear bot reminders</h3><p>From: Asana rules and bots. Comment text contains: reminder</p></article></div>
+                </section>
+                <section class="isr-ex" id="order" aria-labelledby="order-t">
+                    <h2 id="order-t">Which rule wins?</h2>
+                    <ol class="isr-order"><li><b>Never archived.</b> Tags and approval requests always stay.</li><li><b>Keep.</b> Your keep list and Keep rules.</li><li><b>Archive.</b> Your own Archive rules.</li><li><b>General rules.</b> Everything else.</li></ol>
+                    <p>An item is only archived when every notification on it is noise. If Inbox Sweep can’t check something, it keeps it.</p>
+                    <p class="isr-help">Stuck? Press <b>Send feedback</b> at the top of the rule book, or email <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>. Don’t have it yet? <a href="/inbox-sweep">Get Inbox Sweep</a>, it’s free.</p>
+                </section>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div><a href="/" class="logo"><img src="/assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a><p>Done for you ops for $10M+ ecommerce founders. Live in 30 days.</p><div class="foot-social"><a href="https://www.linkedin.com/company/klarityops/" target="_blank" rel="noopener" aria-label="LinkedIn, KlarityOps company page, opens in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="https://www.instagram.com/klarityops/" target="_blank" rel="noopener" aria-label="Instagram, KlarityOps, opens in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>Instagram</a></div></div>
+                <div><h4>Company</h4><a href="/#system">How it works</a><a href="/asana.html">Asana builds</a><a href="/clickup.html">ClickUp builds</a><a href="/case-studies.html">Case studies</a><a href="/#engagement">Pricing</a><a href="/team.html">Team</a></div>
+                <div><h4>Free tools</h4><a href="/tools.html">All free tools</a><a href="/founder-dependency-check.html">Founder dependency check</a><a href="/weekly-scorecard.html">Weekly founder scorecard</a><a href="/meeting-cost-calculator.html">Meeting cost calculator</a><a href="/tools.html#kits">Template kits</a><a href="/faq.html">FAQ</a></div>
+                <div><h4>Get in touch</h4><a href="mailto:hello@klarityops.com">hello@klarityops.com</a><a href="/book.html">Book a free 20 min call</a><a href="/roadmap.html">Roadmap</a><a href="https://hasan-ijaz-portfolio.vercel.app/" target="_blank" rel="noopener">Founder portfolio <i data-lucide="arrow-up-right"></i></a></div>
+            </div>
+            <div class="is-foot"><span>Inbox Sweep works with Asana. It is made by KlarityOps and is not affiliated with or endorsed by Asana, Inc.</span><span>Support: <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a> · <a href="/inbox-sweep/privacy">Inbox Sweep privacy policy</a></span></div>
+            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="foot-legal"><a href="/privacy">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
+        </div>
+    </footer>
+
+    <!-- ================= CASE STUDY MODAL ================= -->
+    <div id="cs-modal" class="modal-overlay" onclick="closeCaseStudy(event)" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title" aria-hidden="true">
+        <div class="modal-panel cs-panel" id="cs-modal-panel"></div>
+    </div>
+
+    <!-- ================= SCREENSHOT LIGHTBOX ================= -->
+    <div id="lightbox" class="modal-overlay lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeLightbox()" aria-label="Close preview"><i data-lucide="x"></i></button>
+        <button class="lb-nav prev" type="button" onclick="lbStep(-1)" aria-label="Previous screen"><i data-lucide="chevron-left"></i></button>
+        <figure><img id="lightbox-img" src="data:," alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+        <button class="lb-nav next" type="button" onclick="lbStep(1)" aria-label="Next screen"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <!-- ================= VIDEO MODAL ================= -->
+    <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
+        <video id="hasan-video" controls playsinline preload="none" data-poster="/assets/posters/hasan-intro.webp" data-src="/assets/video/hasan-intro.mp4"></video>
+    </div>
+
+    <!-- ================= FREE KIT MODAL ================= -->
+    <div id="kit-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="kit-title">
+        <div class="modal-panel kit-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free template</span>
+                    <h2 id="kit-title">Get <span id="kit-name">the kit</span>, plus every other free template.</h2>
+                </div>
+                <button type="button" class="x-btn" onclick="closeKitModal()" aria-label="Close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="kit-form" novalidate>
+                    <div class="hp" aria-hidden="true"><input type="text" id="kit-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
+                    <div class="fgrid">
+                        <div class="fg"><label for="kit-fullname">Full name</label><input type="text" id="kit-fullname" required placeholder="Jane Doe" autocomplete="name"></div>
+                        <div class="fg"><label for="kit-mail">Work email</label><input type="email" id="kit-mail" required placeholder="jane@brand.com" autocomplete="email"></div>
+                        <div class="fg"><label for="kit-brand">Brand</label><input type="text" id="kit-brand" required placeholder="Your brand" autocomplete="organization"></div>
+                        <div class="fg"><label for="kit-role">Your role</label>
+                            <select id="kit-role" required><option value="">Select…</option><option>Founder / CEO</option><option>VP or Head of Ops</option><option>Marketing / Growth</option><option>Ops or project manager</option><option>Other</option></select></div>
+                        <div class="fg full"><label for="kit-rev">Annual revenue</label>
+                            <select id="kit-rev" required><option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option></select></div>
+                    </div>
+                    <p id="kit-err" class="kit-err" hidden>Something went wrong. Please try again in a minute.</p>
+                    <button type="submit" id="kit-submit" class="btn btn-block">Get every free template</button>
+                    <p class="form-note"><i data-lucide="lock"></i><span>One form opens every template. <a href="/privacy">How we use your details</a>.</span></p>
+                </form>
+                <div id="kit-done" class="loom-thanks" hidden>
+                    <span class="lt-ic"><i data-lucide="check"></i></span>
+                    <h3>Done. Every free template is yours.</h3>
+                    <p>Open this one now. Every other template on the site now opens straight away.</p>
+                    <a id="kit-open" class="btn" href="#" target="_blank" rel="noopener">Open the kit <i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOOKING MODAL ================= -->
+    <div id="booking-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="booking-modal-title">
+        <div class="modal-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free 20 minute call</span>
+                    <h2 id="booking-modal-title">Book your free call</h2>
+                    <p class="mp-sub">Four quick fields, then pick a time that suits you.</p>
+                </div>
+                <button type="button" class="x-btn" onclick="closeBookingModal()" aria-label="Close booking form"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="klarity-intake" class="bk-form" onsubmit="submitForm(event)">
+                    <div class="hp" aria-hidden="true"><input type="text" id="bk-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
+                    <input type="hidden" id="ctaSource" value="general_cta">
+                    <input type="hidden" id="selectedOffer" value="Free 20-min call">
+                    <input type="hidden" id="originOffer" value="Free 20-min call">
+                    <input type="hidden" id="pageUrl">
+                    <input type="hidden" id="pageTitle">
+                    <input type="hidden" id="team" value="">
+                    <input type="hidden" id="tools" value="">
+
+                    <div class="form-step active" data-step="1">
+                        <div class="fgrid">
+                            <div class="fg full">
+                                <label for="selectedOfferDisplay">I’m interested in</label>
+                                <select id="selectedOfferDisplay" onchange="handleOfferChange(this.value)">
+                                    <option>Free Loom</option>
+                                    <option value="Free 20-min call" selected>Free 20 min call</option>
+                                </select>
+                            </div>
+                            <div class="fg">
+                                <label for="name">Full name</label>
+                                <input type="text" id="name" required placeholder="Jane Doe" autocomplete="name">
+                            </div>
+                            <div class="fg">
+                                <label for="email">Work email</label>
+                                <input type="email" id="email" required placeholder="jane@brand.com" autocomplete="email">
+                            </div>
+                            <div class="fg">
+                                <label for="brand">Brand</label>
+                                <input type="text" id="brand" required placeholder="Your brand" autocomplete="organization">
+                            </div>
+                            <div class="fg">
+                                <label for="rev">Annual revenue</label>
+                                <select id="rev" required>
+                                    <option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option>
+                                </select>
+                            </div>
+                            <div class="fg full">
+                                <label for="pain">What still lands on you? <span class="opt">Optional</span></label>
+                                <textarea id="pain" rows="2" placeholder="e.g. Every approval still comes back to me."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="stepBackBtn" onclick="prevFormStep()" class="btn btn-ghost hidden"><i data-lucide="arrow-left"></i>Back</button>
+                        <div class="right">
+                            <button type="button" id="stepNextBtn" onclick="nextFormStep()" class="btn">Continue <i data-lucide="arrow-right"></i></button>
+                            <button type="submit" id="submitBtn" class="btn btn-block">Continue to pick a time <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <p class="form-note"><i data-lucide="lock"></i><span><span id="bk-note">30 seconds. Next you pick a time.</span> <a href="/privacy">How we use your details</a>.</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Form backend and ad IDs (client loads on first form touch, see core.js) ================= -->
+    <script>
+        const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
+
+        // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
+        // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
+        const GOOGLE_ADS_CONVERSION = '';
+        // Meta Pixel ID, digits only, e.g. '1234567890123456'
+        const META_PIXEL_ID = '1121491817533131';
+    </script>
+
+    <script src="/assets/js/core.js" defer></script>
+
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/inbox-sweep.js" defer></script>
+</body>
+</html>
