@@ -252,6 +252,19 @@
                     <span class="is-done-ic"><i data-lucide="check"></i></span>
                     <h2 id="is-report-done-title">You're in. First report lands next week.</h2>
                     <a id="is-access-install-link" class="btn btn-block" hidden href="#" target="_blank" rel="noopener">Install Inbox Sweep <i data-lucide="arrow-up-right"></i></a>
+                    <ol id="is-steps" class="is-steps" hidden>
+                        <li><b>Press Add to Chrome</b> on the page that opens.</li>
+                        <li><b>Pin it.</b> Click the puzzle icon in Chrome, then the pin next to Inbox Sweep.</li>
+                        <li><b>Open your Asana Inbox</b> and click the Inbox Sweep icon. You see a preview first, and you can undo.</li>
+                    </ol>
+                    <div id="is-elsewhere" hidden>
+                        <p id="is-elsewhere-copy" class="is-done-copy"></p>
+                        <button type="button" id="is-copy-link" class="btn btn-block"><span id="is-copy-label" aria-live="polite">Copy the install link</span> <i data-lucide="copy"></i></button>
+                        <input type="text" id="is-link-field" class="is-link-field" readonly hidden aria-label="Install link">
+                        <a id="is-self-email" class="btn btn-ghost btn-block" href="#">Email it to myself <i data-lucide="mail"></i></a>
+                    </div>
+                    <p id="is-emailed" class="is-done-copy" hidden>We are also emailing the link to <b id="is-emailed-to"></b>. If you do not see it in a few minutes, check spam.</p>
+                    <p id="is-help" class="is-note">Stuck? Email <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a> and a person replies.</p>
                 </div>
             </div>
             </div>
