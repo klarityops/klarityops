@@ -15,10 +15,13 @@
             let store;
             try { store = window.localStorage; } catch (e) { return; }
             const params = new URLSearchParams(window.location.search);
-            ATTR_KEYS.forEach(function (k) {
-                const v = params.get(k);
-                if (v) store.setItem('attr_' + k, v);
-            });
+            // A tagged link replaces every earlier tag, so one lead never mixes two visits.
+            if (ATTR_KEYS.some(function (k) { return params.get(k); })) {
+                ATTR_KEYS.forEach(function (k) {
+                    const v = params.get(k);
+                    if (v) store.setItem('attr_' + k, v); else store.removeItem('attr_' + k);
+                });
+            }
             if (!store.getItem('attr_first_landing')) {
                 store.setItem('attr_first_landing', window.location.href);
                 store.setItem('attr_referrer', document.referrer || 'direct');
@@ -199,7 +202,7 @@
                 <div><h4>Get in touch</h4><a href="mailto:hello@klarityops.com">hello@klarityops.com</a><a href="/book.html">Book a free 20 min call</a><a href="/roadmap.html">Roadmap</a><a href="https://hasan-ijaz-portfolio.vercel.app/" target="_blank" rel="noopener">Founder portfolio <i data-lucide="arrow-up-right"></i></a></div>
             </div>
             <div class="is-foot"><span>Inbox Sweep works with Asana. It is made by KlarityOps and is not affiliated with or endorsed by Asana, Inc.</span><span>Support: <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a> · <a href="/inbox-sweep/privacy">Inbox Sweep privacy policy</a></span></div>
-            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
+            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="foot-legal"><a href="/privacy">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
         </div>
     </footer>
 
@@ -234,6 +237,7 @@
             </div>
             <div class="mp-body">
                 <form id="kit-form" novalidate>
+                    <div class="hp" aria-hidden="true"><input type="text" id="kit-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
                     <div class="fgrid">
                         <div class="fg"><label for="kit-fullname">Full name</label><input type="text" id="kit-fullname" required placeholder="Jane Doe" autocomplete="name"></div>
                         <div class="fg"><label for="kit-mail">Work email</label><input type="email" id="kit-mail" required placeholder="jane@brand.com" autocomplete="email"></div>
@@ -245,7 +249,7 @@
                     </div>
                     <p id="kit-err" class="kit-err" hidden>Something went wrong. Please try again in a minute.</p>
                     <button type="submit" id="kit-submit" class="btn btn-block">Get every free template</button>
-                    <p class="form-note"><i data-lucide="lock"></i>One form opens every template. We never share your details.</p>
+                    <p class="form-note"><i data-lucide="lock"></i><span>One form opens every template. <a href="/privacy">How we use your details</a>.</span></p>
                 </form>
                 <div id="kit-done" class="loom-thanks" hidden>
                     <span class="lt-ic"><i data-lucide="check"></i></span>
@@ -270,6 +274,7 @@
             </div>
             <div class="mp-body">
                 <form id="klarity-intake" class="bk-form" onsubmit="submitForm(event)">
+                    <div class="hp" aria-hidden="true"><input type="text" id="bk-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
                     <input type="hidden" id="ctaSource" value="general_cta">
                     <input type="hidden" id="selectedOffer" value="Free 20-min call">
                     <input type="hidden" id="originOffer" value="Free 20-min call">
@@ -319,7 +324,7 @@
                             <button type="submit" id="submitBtn" class="btn btn-block">Continue to pick a time <i data-lucide="arrow-right"></i></button>
                         </div>
                     </div>
-                    <p class="form-note"><i data-lucide="lock"></i>30 seconds. Next you pick a time. We never share your details.</p>
+                    <p class="form-note"><i data-lucide="lock"></i><span><span id="bk-note">30 seconds. Next you pick a time.</span> <a href="/privacy">How we use your details</a>.</span></p>
                 </form>
             </div>
         </div>

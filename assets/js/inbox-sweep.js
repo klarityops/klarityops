@@ -37,6 +37,22 @@
         return false;
     }
 
+    /** Backup copy to the team's Sheet, only when the main save fails. Same shape as the booking form (site.js). */
+    function backup(kind, contact, extra) {
+        try {
+            const body = JSON.stringify({
+                fullName: contact.first_name || '', email: contact.email, brandName: contact.company || '', monthlyRevenue: '',
+                teamSize: contact.team_size || '', tools: '', painPoint: `${kind}${extra ? ' | ' + extra : ''}`,
+                selectedOffer: kind, originOffer: kind, ctaSource: 'inbox_sweep', pageUrl: window.location.href,
+                pageTitle: document.title, submittedAt: new Date().toISOString(), savedToSupabase: false
+            });
+            return navigator.sendBeacon(BOOKING_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+        } catch (err) {
+            console.error('Backup copy failed:', err);
+            return false;
+        }
+    }
+
     function readParams() {
         const query = new URLSearchParams(window.location.search);
         const values = {};
@@ -154,8 +170,10 @@
                     marketing_consent: fields.marketing_consent.checked,
                     ...attribution()
                 };
-                // A blocked or down database must not block the install: after a second failure, show the link.
-                if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead)) || ++failures >= 2) { showDone(); return; }
+                // If the main save fails, keep a backup copy. A second failure still shows the link: a save must never block the install.
+                if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead))
+                    || backup('Inbox Sweep access', contact, `Role: ${lead.role} | Follow ups: ${lead.marketing_consent ? 'yes' : 'no'}`)
+                    || ++failures >= 2) { showDone(); return; }
             } else {
                 const row = {
                     ...contact,
@@ -166,7 +184,7 @@
                     referrer: clip(document.referrer, MAX.url),
                     user_agent: clip(navigator.userAgent, MAX.userAgent)
                 };
-                if (await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row))) { showDone(); return; }
+                if (await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row)) || backup('Inbox Sweep weekly report', contact)) { showDone(); return; }
             }
 
             button.disabled = false;
