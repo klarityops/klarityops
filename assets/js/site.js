@@ -445,6 +445,13 @@ function handleOfferChange(nextOffer) {
     document.getElementById('selectedOfferDisplay').value = normalizedOffer;
     const loom = normalizedOffer === 'Free Loom';
     submitBtn.textContent = loom ? 'Send me my audit' : 'Continue to pick a time';
+    // The header says "Book your free call" by default. The audit needs no call, so it gets its own words.
+    const label = bookingModal.querySelector('.mp-head .label');
+    if (label) label.lastChild.textContent = loom ? 'Free Ops Audit' : 'Free 20 minute call';
+    const heading = document.getElementById('booking-modal-title');
+    if (heading) heading.textContent = loom ? 'Get your Free Ops Audit' : 'Book your free call';
+    const sub = bookingModal.querySelector('.mp-sub');
+    if (sub) sub.textContent = loom ? 'Four quick fields, then we record your video.' : 'Four quick fields, then pick a time that suits you.';
     const note = document.getElementById('bk-note');
     if (note) note.textContent = loom ? '30 seconds. No call needed: the video lands in your inbox within 2 working days.' : '30 seconds. Next you pick a time.';
 }
