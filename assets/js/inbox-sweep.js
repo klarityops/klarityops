@@ -146,6 +146,7 @@
 
         if (accessMode) {
             document.title = 'Get Inbox Sweep access | KlarityOps';
+            $('is-help-lead').textContent = 'Stuck?';
             titleLead.textContent = 'Get access to';
             titleHighlight.textContent = 'Inbox Sweep';
             intro.textContent = 'Tell us who you are to get the install link. Inbox Sweep needs Chrome on a computer.';
@@ -295,7 +296,13 @@
         const form = $('is-more-form');
         const sendButton = $('is-more-submit');
         const formError = $('is-more-err');
-        const showSent = () => { show(form, false); show($('is-more-done')); };
+        const showSent = (email) => {
+            show(form, false);
+            show($('is-noted'), false); // one thank you at a time
+            if (email) $('is-more-done-copy').textContent = `We read every one, and will reply to ${email}.`;
+            show($('is-more-done'));
+            refreshIcons();
+        };
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -310,7 +317,7 @@
             const saved = await save('Details', () => sb.rpc('inbox_sweep_uninstall_add_details', {
                 p_id: rowId, p_details: details, p_email: email ? email.toLowerCase() : null
             }));
-            if (saved) { copyToSheet('Inbox Sweep uninstall', saved, { email }, picked, details || '(left an email only)'); showSent(); return; }
+            if (saved) { copyToSheet('Inbox Sweep uninstall', saved, { email }, picked, details || '(left an email only)'); showSent(email); return; }
 
             sendButton.disabled = false;
             sendButton.textContent = 'Send';
