@@ -214,6 +214,6 @@ The last row got slower.
 ## How to publish
 
 1. Merge the change to `main`.
-2. Export `main` to an empty folder and deploy that folder to the `klarityops` project with the Vercel CLI. Pushing to `main` does not publish the site by itself at the moment.
+2. Vercel publishes `main` by itself within a few minutes. So merge only what may go live.
 3. Check the live homepage, one form page and a phone view.
 4. To go back, promote the previous deployment in Vercel.
