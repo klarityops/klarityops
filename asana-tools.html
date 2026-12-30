@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        (c.koLater=c.koLater||[]).push(t);
+    })(window, document, "clarity", "script", "wos5f145fn");
+    </script>
+
+    <!-- ================= Google tag: GA4 + Google Ads =================
+         Fill in the two IDs. Until then nothing loads from Google.
+         Conversions also need GOOGLE_ADS_CONVERSION further down.        -->
+    <script>
+        (function (GA4_ID, ADS_ID) {
+            var id = GA4_ID || ADS_ID;
+            if (!id) return;
+            try { if (localStorage.getItem('ko_consent') !== 'yes') return; } catch (e) { return; }
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            if (GA4_ID) gtag('config', GA4_ID);
+            if (ADS_ID) gtag('config', ADS_ID, { allow_enhanced_conversions: true });
+            var s = document.createElement('script');
+            s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.appendChild(s);
+        })('', '');   // 'G-...', 'AW-...'
+    </script>
+
+    <!-- ================= Meta Pixel =================
+         Pixel: KlarityOps Website dataset (Events Manager)             -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; (f.koLater = f.koLater || []).push(t)
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1121491817533131');
+        fbq('track', 'PageView');
+
+        // Clarity and Meta load 1.5 s after the page, or at the first tap, scroll or key.
+        // Events fired earlier wait in the queues above, so nothing is lost while the page is open.
+        (function () {
+            var done = false;
+            function allowed() { try { return localStorage.getItem('ko_consent') === 'yes'; } catch (e) { return false; } }
+            function go() {
+                if (done || !allowed()) return;   // nothing loads until the visitor accepts (banner: assets/js/core.js)
+                done = true;
+                clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
+                (window.koLater || []).forEach(function (s) { document.head.appendChild(s); });
+            }
+            window.koLoadTrackers = go;
+            ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { window.addEventListener(e, go, { once: true, passive: true }); });
+            window.addEventListener('load', function () { setTimeout(go, 1500); });
+        })();
+    </script>
+
+    <!-- ================= Ad attribution capture =================
+         Persists gclid / fbclid / UTMs from the first landing so every lead row
+         can be matched back to the exact ad click. Do not remove.            -->
+    <script>
+        (function captureAttribution() {
+            const ATTR_KEYS = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'
+            ];
+            let store;
+            try { store = window.localStorage; } catch (e) { return; }
+            const params = new URLSearchParams(window.location.search);
+            // A tagged link replaces every earlier tag, so one lead never mixes two visits.
+            if (ATTR_KEYS.some(function (k) { return params.get(k); })) {
+                ATTR_KEYS.forEach(function (k) {
+                    const v = params.get(k);
+                    if (v) store.setItem('attr_' + k, v); else store.removeItem('attr_' + k);
+                });
+            }
+            if (!store.getItem('attr_first_landing')) {
+                store.setItem('attr_first_landing', window.location.href);
+                store.setItem('attr_referrer', document.referrer || 'direct');
+            }
+        })();
+
+        // Returns only keys that exist as columns on public.leads.
+        function getAttribution() {
+            const keys = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+                'first_landing', 'referrer'
+            ];
+            const out = {};
+            try {
+                keys.forEach(function (k) { out[k] = window.localStorage.getItem('attr_' + k) || null; });
+            } catch (e) {
+                keys.forEach(function (k) { out[k] = null; });
+            }
+            return out;
+        }
+    </script>
+
+    <title>Tools for Asana: late dates, clean-up, full Inbox | KlarityOps</title>
+    <meta name="description" content="Five small tools for Asana, made by KlarityOps. Move late dates, clean up your workspace and clear your Asana Inbox. See which one you need.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="KlarityOps">
+    <meta name="theme-color" content="#0A1A3F">
+    <link rel="canonical" href="https://klarityops.com/asana-tools">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KlarityOps">
+    <meta property="og:title" content="Tools for Asana: late dates, clean-up, full Inbox | KlarityOps">
+    <meta property="og:description" content="Five small tools for Asana, made by KlarityOps. Move late dates, clean up your workspace and clear your Asana Inbox. See which one you need.">
+    <meta property="og:url" content="https://klarityops.com/asana-tools">
+    <meta property="og:image" content="https://klarityops.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tools for Asana: late dates, clean-up, full Inbox | KlarityOps">
+    <meta name="twitter:description" content="Five small tools for Asana, made by KlarityOps. Move late dates, clean up your workspace and clear your Asana Inbox. See which one you need.">
+    <meta name="twitter:image" content="https://klarityops.com/og-image.jpg">
+
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "name": "KlarityOps",
+   "url": "https://klarityops.com/",
+   "logo": "https://klarityops.com/klarityops-logo-512.png",
+   "email": "hello@klarityops.com"
+  },
+  {
+   "@type": "WebSite",
+   "name": "KlarityOps",
+   "url": "https://klarityops.com/"
+  },
+  {
+   "@type": "ItemList",
+   "name": "Tools for Asana by KlarityOps",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Cascade",
+      "description": "You change one date in Asana. Every task that waits for it moves by itself.",
+      "url": "https://cascade.klarityops.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+       "@type": "Organization",
+       "name": "KlarityOps"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD",
+       "description": "Free for one project"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Audit",
+      "description": "Reads your workspace and makes a short clean-up list. It changes nothing.",
+      "url": "https://audit.klarityops.workers.dev",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+       "@type": "Organization",
+       "name": "KlarityOps"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Inbox Sweep",
+      "description": "Clears rule, bot and status notifications in one click and shows what needs you.",
+      "url": "https://klarityops.com/inbox-sweep",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Chrome",
+      "publisher": {
+       "@type": "Organization",
+       "name": "KlarityOps"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What do they cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cascade is free for one project. Audit and Inbox Sweep are free."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are these made by Asana?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They are made by KlarityOps and work with Asana. They are not affiliated with or endorsed by Asana, Inc."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a certain Asana plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cascade needs an Asana plan with custom fields. Audit skips the checks your plan does not have, and its report says which ones."
+     }
+    }
+   ]
+  }
+ ]
+}
+    </script>
+
+    <link rel="preload" href="assets/fonts/CabinetGrotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/asana-tools.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="nav" id="site-nav-wrap">
+        <div class="wrap">
+            <a href="/" class="logo" aria-label="KlarityOps home"><img src="assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <nav class="nav-links" aria-label="Primary">
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="tools-menu">Free tools <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-3" id="tools-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Checks and calculators</span>
+                            <a class="mg-l" href="founder-dependency-check.html">Founder dependency check</a>
+                            <a class="mg-l" href="weekly-scorecard.html">Weekly founder scorecard</a>
+                            <a class="mg-l" href="priorities-bridge.html">Priorities bridge</a>
+                            <a class="mg-l" href="ai-readiness-check.html">AI readiness check</a>
+                            <a class="mg-l" href="meeting-cost-calculator.html">Meeting cost calculator</a>
+                            <a class="mg-all" href="tools.html">All free tools</a>
+                            <a class="mg-all" href="asana-tools.html">Tools for Asana</a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">Template kits</span>
+                            <a class="mg-l" href="tools.html#kits">Product launch template</a>
+                            <a class="mg-l" href="tools.html#kits">Weekly ops meeting agenda</a>
+                            <a class="mg-l" href="tools.html#kits">One page SOP template</a>
+                            <a class="mg-l" href="tools.html#kits">30 day onboarding checklist</a>
+                            <a class="mg-l" href="tools.html#kits">Inventory reorder tracker</a>
+                            <a class="mg-all" href="tools.html#kits">All 12 kits</a>
+                        </div>
+                        <a class="mg-feat" href="founder-dependency-check.html">
+                            <small>Start here · 2 minutes</small>
+                            <b>How much of your business still runs through you?</b>
+                            <span>12 yes or no questions. No sign up. Your answers stay in your browser.</span>
+                            <em>Run the check <i data-lucide="arrow-right"></i></em>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="builds-menu">Builds <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-2" id="builds-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">What we build</span>
+                            <a href="asana.html"><span class="dd-ic asana"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="27" r="18" fill="#F06A6A"/><circle cx="23" cy="72" r="18" fill="#F06A6A"/><circle cx="77" cy="72" r="18" fill="#F06A6A"/></svg></span><span><b>Asana builds</b><small>Your operating system, built in Asana</small></span></a>
+                            <a href="clickup.html"><span class="dd-ic clickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l3.2-2.5c1.6 2.1 3.2 3.1 4.9 3.1s3.2-1 4.8-3.1l3.2 2.5c-2.3 3-5 4.5-8 4.5s-5.8-1.5-8.1-4.5z" fill="#7B68EE"/><path d="M12 7.3l-5.3 4.5L4.6 9.4 12 3l7.4 6.4-2.1 2.4z" fill="#FF02F0"/></svg></span><span><b>ClickUp builds</b><small>Your operating system, built in ClickUp</small></span></a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">How we work</span>
+                            <a class="mg-l" href="/#system">How it works</a>
+                            <a class="mg-l" href="/#engagement">Pricing</a>
+                            <a class="mg-l" href="roadmap.html">Roadmap</a>
+                            <a class="mg-l" href="faq.html">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="cases-menu">Case studies <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-1" id="cases-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Client work</span>
+                            <a class="mg-l" href="case-pridola.html">Pridola<small>The weekly status meeting was deleted</small></a>
+                            <a class="mg-l" href="case-solawave.html">Solawave<small>Three teams, one operating model</small></a>
+                            <a class="mg-l" href="case-black-and-black.html">Black and Black<small>Delivery on stage gates</small></a>
+                            <a class="mg-all" href="case-studies.html">All case studies and reviews</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="team.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <a class="btn btn-sm" href="book.html">Book a free 20 min call</a>
+                <button id="mobile-nav-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav-panel" class="mnav" hidden>
+        <div class="mnav-top">
+            <a href="/" class="logo"><img src="assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <button class="x-btn" type="button" onclick="closeMobileNav()" aria-label="Close menu"><i data-lucide="x"></i></button>
+        </div>
+        <span class="ml-group">Free tools</span>
+        <a class="ml ml-sub" href="tools.html" onclick="closeMobileNav()">All free tools <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="asana-tools.html" onclick="closeMobileNav()">Tools for Asana <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="founder-dependency-check.html" onclick="closeMobileNav()">Founder dependency check <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="tools.html#kits" onclick="closeMobileNav()">Template kits <i data-lucide="arrow-right"></i></a>
+        <span class="ml-group">Builds</span>
+        <a class="ml ml-sub" href="asana.html" onclick="closeMobileNav()">Asana builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="clickup.html" onclick="closeMobileNav()">ClickUp builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#system" onclick="closeMobileNav()">How it works <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#engagement" onclick="closeMobileNav()">Pricing <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="case-studies.html" onclick="closeMobileNav()">Case studies <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="team.html" onclick="closeMobileNav()">About <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-block" href="book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <!-- Tools in private testing. When one opens, take its name out of data-testing: labels, buttons and notes on this page follow. -->
+    <main id="main-content" data-testing="bulk reports">
+        <section class="hero phero">
+            <div class="wrap">
+                <span class="eyebrow-i rv"><i data-lucide="wrench"></i>Tools for Asana</span>
+                <h1 class="rv" style="--d:1">Five small tools for Asana. <span class="hl">Each fixes one thing.</span></h1>
+                <p class="lead rv" style="--d:2">Made by KlarityOps to take the dull work out of Asana: late dates, messy workspaces and a full Inbox.</p>
+                <div class="hero-ctas rv" style="--d:3"><a class="btn" href="#which">Which one do I need? <i data-lucide="arrow-down"></i></a><a class="btn btn-ghost" href="#all">See the tools</a></div>
+            </div>
+        </section>
+
+        <section class="sec" id="which">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <span class="label"><i></i>Which one do I need?</span>
+                    <h2 class="h2">Pick the line that sounds like you.</h2>
+                </div>
+                <ul class="at-which rv">
+                    <li><a href="#cascade"><span class="at-q">One task is late, and I move all the others by hand.</span><span class="at-a"><b>Cascade</b>Moves every task that waits for the late one.</span><i data-lucide="arrow-down"></i></a></li>
+                    <li><a href="#audit"><span class="at-q">Our Asana is a mess. Where do I start?</span><span class="at-a"><b>Audit</b>Gives you a short clean-up list.</span><i data-lucide="arrow-down"></i></a></li>
+                    <li><a href="#inbox-sweep"><span class="at-q">My Asana Inbox is too full to read.</span><span class="at-a"><b>Inbox Sweep</b>Clears the noise and keeps what needs you.</span><i data-lucide="arrow-down"></i></a></li>
+                    <li><a href="#bulk"><span class="at-q">I have to change the same thing in many tasks.</span><span class="at-a"><b>Bulk</b>Changes them in one go, after you check the list. <em class="t-bulk">In private testing</em></span><i data-lucide="arrow-down"></i></a></li>
+                    <li><a href="#reports"><span class="at-q">My client asks where we are, and has no Asana.</span><span class="at-a"><b>Reports</b>Makes one link with what is done, open and late. <em class="t-reports">In private testing</em></span><i data-lucide="arrow-down"></i></a></li>
+                </ul>
+                <p class="faq-more">Need more than one? <a href="#together">See them used together</a></p>
+            </div>
+        </section>
+
+        <section class="sec sec-tint" id="all">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <span class="label"><i></i>Ready to use</span>
+                    <h2 class="h2">Start with <span class="hl">the one you need.</span></h2>
+                </div>
+                <div class="at-grid">
+                    <article class="at-card rv" id="cascade" style="--d:0">
+                        <div class="at-pic"><img src="assets/asana-tools/cascade.webp" alt="Cascade shows two tasks with their old and new dates, and why each one moved" width="740" height="510" loading="lazy" decoding="async"></div>
+                        <div class="at-body">
+                            <span class="tl-meta">Open to everyone · Free for one project</span>
+                            <h3>Cascade</h3>
+                            <p>You change one date in Asana. Every task that waits for it moves by itself.</p>
+                            <p class="at-for"><b>Good for:</b> plans where tasks wait for each other: a launch, a building job, an event.</p>
+                            <div class="at-acts"><a class="btn btn-sm" href="https://cascade.klarityops.com" target="_blank" rel="noopener">Open Cascade <i data-lucide="arrow-up-right"></i></a><a class="at-guide" href="https://cascade.klarityops.com/guide" target="_blank" rel="noopener" aria-label="See the guide to Cascade">See the guide</a></div>
+                        </div>
+                    </article>
+                    <article class="at-card rv" id="audit" style="--d:1">
+                        <div class="at-pic"><img src="assets/asana-tools/audit.webp" alt="Audit result: 1 project whose owner is gone, 3 projects with nobody in charge" width="740" height="510" loading="lazy" decoding="async"></div>
+                        <div class="at-body">
+                            <span class="tl-meta">Open to everyone · Free</span>
+                            <h3>Audit</h3>
+                            <p>Reads your workspace and makes a short clean-up list. It changes nothing.</p>
+                            <p class="at-for"><b>Good for:</b> whoever looks after Asana and no longer knows what is still in use.</p>
+                            <div class="at-acts"><a class="btn btn-sm" href="https://audit.klarityops.workers.dev" target="_blank" rel="noopener">Open Audit <i data-lucide="arrow-up-right"></i></a><a class="at-guide" href="https://audit.klarityops.workers.dev/guide" target="_blank" rel="noopener" aria-label="See the guide to Audit">See the guide</a></div>
+                        </div>
+                    </article>
+                    <article class="at-card rv" id="inbox-sweep" style="--d:2">
+                        <div class="at-pic"><img src="assets/asana-tools/inbox-sweep.webp" alt="Inbox Sweep popup: 38 items to archive, 14 kept for you, with an Archive button" width="740" height="510" loading="lazy" decoding="async"></div>
+                        <div class="at-body">
+                            <span class="tl-meta">Free Chrome extension</span>
+                            <h3>Inbox Sweep</h3>
+                            <p>Clears rule, bot and status notifications in one click and shows what needs you.</p>
+                            <p class="at-for"><b>Good for:</b> anyone whose Asana Inbox is mostly automation noise. Needs Chrome on a computer.</p>
+                            <div class="at-acts"><a class="btn btn-sm" href="inbox-sweep.html">Get access <i data-lucide="arrow-right"></i></a><a class="at-guide" href="/inbox-sweep/rules" aria-label="See the guide to Inbox Sweep">See the guide</a></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="at-next rv">
+                    <h2>Two more</h2>
+                    <p class="t-any">In private testing means only the KlarityOps team can sign in for now. You can already read the guide.</p>
+                </div>
+                <div class="at-grid at-two">
+                    <article class="at-card at-quiet rv" id="bulk" style="--d:0">
+                        <div class="at-pic"><img src="assets/asana-tools/bulk.webp" alt="Bulk shows a ticked task with its old and new start and due dates" width="740" height="510" loading="lazy" decoding="async"></div>
+                        <div class="at-body">
+                            <span class="tl-meta"><span class="t-bulk">In private testing</span><span class="o-bulk">Open to everyone</span></span>
+                            <h3>Bulk</h3>
+                            <p>Makes the same change in many tasks. You see each change first.</p>
+                            <p class="at-for"><b>Good for:</b> a word, a status, an owner or a date that is wrong in many places.</p>
+                            <div class="at-acts"><a class="btn btn-sm o-bulk" href="https://bulk.klarityops.workers.dev" target="_blank" rel="noopener">Open Bulk <i data-lucide="arrow-up-right"></i></a><a class="at-guide" href="https://bulk.klarityops.workers.dev/guide" target="_blank" rel="noopener" aria-label="See the guide to Bulk">See the guide</a><a class="at-guide t-bulk" href="mailto:hello@klarityops.com?subject=Early%20access%20to%20Bulk" aria-label="Ask for early access to Bulk by email">Ask for early access</a></div>
+                        </div>
+                    </article>
+                    <article class="at-card at-quiet rv" id="reports" style="--d:1">
+                        <div class="at-pic"><img src="assets/asana-tools/reports.webp" alt="A client page made with Reports: 12 tasks done so far in December, 26 still open, 4 of them overdue" width="740" height="510" loading="lazy" decoding="async"></div>
+                        <div class="at-body">
+                            <span class="tl-meta"><span class="t-reports">In private testing</span><span class="o-reports">Open to everyone</span></span>
+                            <h3>Reports</h3>
+                            <p>Puts the numbers from your Asana projects on one page your client can open.</p>
+                            <p class="at-for"><b>Good for:</b> teams that write the same status email every Friday.</p>
+                            <div class="at-acts"><a class="btn btn-sm o-reports" href="https://reports.klarityops.workers.dev" target="_blank" rel="noopener">Open Reports <i data-lucide="arrow-up-right"></i></a><a class="at-guide" href="https://reports.klarityops.workers.dev/guide" target="_blank" rel="noopener" aria-label="See the guide to Reports">See the guide</a><a class="at-guide t-reports" href="mailto:hello@klarityops.com?subject=Early%20access%20to%20Reports" aria-label="Ask for early access to Reports by email">Ask for early access</a></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="together">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <span class="label"><i></i>Use them together</span>
+                    <h2 class="h2">One story, <span class="hl">several tools.</span></h2>
+                    <p class="sub">Three made-up examples. Click a tool to read its guide.</p>
+                </div>
+                <div class="at-stories">
+                    <article class="at-story rv">
+                        <header><i data-lucide="rocket"></i><div><h3>A product brand launches a new product</h3><p>Design, production and marketing all wait for each other.</p></div></header>
+                        <ol class="at-path">
+                            <li><span class="tl-ic"><i data-lucide="search"></i></span><div><small>Before you start</small><b><a href="https://audit.klarityops.workers.dev/guide" target="_blank" rel="noopener">Audit<span class="sr-only"> guide</span></a></b><p>Lists projects with nobody in charge and fields that exist twice, so you start tidy.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="calendar-clock"></i></span><div><small>When a date slips</small><b><a href="https://cascade.klarityops.com/guide" target="_blank" rel="noopener">Cascade<span class="sr-only"> guide</span></a></b><p>Moves every task that waits for the late one, in working days.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="list-checks"></i></span><div><small>When the product gets a new name</small><b><a href="https://bulk.klarityops.workers.dev/guide" target="_blank" rel="noopener">Bulk<span class="sr-only"> guide</span></a></b><em class="t-bulk">In private testing</em><p>Swaps the old name for the new one in all task names, after you check the list.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="inbox"></i></span><div><small>Every morning</small><b><a href="/inbox-sweep/rules">Inbox Sweep<span class="sr-only"> guide</span></a></b><p>Sends you one summary of what needs you, at the hour you pick.</p></div></li>
+                        </ol>
+                        <p class="at-end"><i data-lucide="check"></i><span><b>You end up with:</b> one launch plan with dates that follow each other.</span></p>
+                    </article>
+                    <article class="at-story rv">
+                        <header><i data-lucide="users"></i><div><h3>An agency runs many client projects</h3><p>Every client has a plan, and every client asks where things are.</p></div></header>
+                        <ol class="at-path">
+                            <li><span class="tl-ic"><i data-lucide="list-checks"></i></span><div><small>Start of the month</small><b><a href="https://bulk.klarityops.workers.dev/guide" target="_blank" rel="noopener">Bulk<span class="sr-only"> guide</span></a></b><em class="t-bulk">In private testing</em><p>Fixes the month in the task names and shifts the dates of a copied plan.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="calendar-clock"></i></span><div><small>When a client is late</small><b><a href="https://cascade.klarityops.com/guide" target="_blank" rel="noopener">Cascade<span class="sr-only"> guide</span></a></b><p>Moves the tasks that wait for their answer.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="link"></i></span><div><small>Every Friday</small><b><a href="https://reports.klarityops.workers.dev/guide" target="_blank" rel="noopener">Reports<span class="sr-only"> guide</span></a></b><em class="t-reports">In private testing</em><p>Your client opens the same link and sees what is done, open and overdue. No Asana needed.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="search"></i></span><div><small>Now and then</small><b><a href="https://audit.klarityops.workers.dev/guide" target="_blank" rel="noopener">Audit<span class="sr-only"> guide</span></a></b><p>Shows who in your workspace is probably from outside your company, so you can check.</p></div></li>
+                        </ol>
+                        <p class="at-end"><i data-lucide="check"></i><span><b>You end up with:</b> one link each client can open any day, instead of the same status email every week.</span></p>
+                    </article>
+                    <article class="at-story rv">
+                        <header><i data-lucide="store"></i><div><h3>An operations team opens a new location</h3><p>One opening day, and a long list that has to be ready before it. Events work the same way.</p></div></header>
+                        <ol class="at-path">
+                            <li><span class="tl-ic"><i data-lucide="calendar-clock"></i></span><div><small>Before</small><b><a href="https://cascade.klarityops.com/guide" target="_blank" rel="noopener">Cascade<span class="sr-only"> guide</span></a></b><p>Plans every linked task back from the opening day.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="calendar-clock"></i></span><div><small>When the opening day moves</small><b><a href="https://cascade.klarityops.com/guide" target="_blank" rel="noopener">Cascade<span class="sr-only"> guide</span></a></b><p>Change that one date in Asana and every task follows.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="inbox"></i></span><div><small>Every morning</small><b><a href="/inbox-sweep/rules">Inbox Sweep<span class="sr-only"> guide</span></a></b><p>Clears the automation noise and keeps mentions and approvals.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="link"></i></span><div><small>Every week</small><b><a href="https://reports.klarityops.workers.dev/guide" target="_blank" rel="noopener">Reports<span class="sr-only"> guide</span></a></b><em class="t-reports">In private testing</em><p>Shows your boss what is late, on one page, without an Asana account.</p></div></li>
+                            <li><span class="tl-ic"><i data-lucide="search"></i></span><div><small>Before the next one</small><b><a href="https://audit.klarityops.workers.dev/guide" target="_blank" rel="noopener">Audit<span class="sr-only"> guide</span></a></b><p>Gives you a short list of what to tidy before you plan again.</p></div></li>
+                        </ol>
+                        <p class="at-end"><i data-lucide="check"></i><span><b>You end up with:</b> one plan that follows the opening day, and one page that shows what is late.</span></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec sec-tint" id="safe">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <span class="label"><i></i>Are they safe?</span>
+                    <h2 class="h2">They work with <span class="hl">your own Asana access.</span></h2>
+                    <p class="sub">Each guide says what the tool reads, what it changes and who sees it.</p>
+                </div>
+                <ul class="at-safe rv">
+                    <li><b>Audit and Reports only read</b><p>They have no permission to change anything in your Asana.</p></li>
+                    <li><b>Cascade and Bulk show you first</b><p>You see the list before you turn Cascade on. After that it moves dates by itself, and you can undo the latest move for 7 days. Bulk shows every change first, with undo for 30 days.</p></li>
+                    <li><b>Inbox Sweep stays in Chrome</b><p>Preview first, undo anytime. Your Inbox data is never sent to us.</p></li>
+                </ul>
+                <p class="faq-more">Read more: <a href="https://cascade.klarityops.com/guide#safe" target="_blank" rel="noopener">Cascade</a> · <a href="https://audit.klarityops.workers.dev/guide#safe" target="_blank" rel="noopener">Audit</a> · <a href="/inbox-sweep/privacy">Inbox Sweep</a> · <a href="https://bulk.klarityops.workers.dev/guide#safe" target="_blank" rel="noopener">Bulk</a> · <a href="https://reports.klarityops.workers.dev/guide#safe" target="_blank" rel="noopener">Reports</a></p>
+            </div>
+        </section>
+
+        <section class="sec" id="faq">
+            <div class="wrap">
+                <div class="sec-head rv"><span class="label"><i></i>Questions</span><h2 class="h2">Before <span class="hl">you start</span></h2></div>
+                <div class="faq rv">
+                    <details><summary>What do they cost?<span class="pm"><i data-lucide="plus"></i></span></summary><p class="ans">Cascade is free for one project. Audit and Inbox Sweep are free.<span class="t-any"> The tools in private testing show no price today.</span></p></details>
+                    <details><summary>Are these made by Asana?<span class="pm"><i data-lucide="plus"></i></span></summary><p class="ans">No. They are made by KlarityOps and work with Asana. They are not affiliated with or endorsed by Asana, Inc.</p></details>
+                    <details><summary>Do I need a certain Asana plan?<span class="pm"><i data-lucide="plus"></i></span></summary><p class="ans">Cascade needs an Asana plan with custom fields. Audit skips the checks your plan does not have, and its report says which ones.</p></details>
+                    <details class="t-any"><summary>When can I use Bulk and Reports?<span class="pm"><i data-lucide="plus"></i></span></summary><p class="ans">For now only the KlarityOps team can sign in. You can already read both guides. To ask for early access, write to <a href="mailto:hello@klarityops.com">hello@klarityops.com</a>.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section id="book-cta">
+            <div class="wrap">
+                <div class="cta-box rv">
+                    <div class="faces" aria-hidden="true"><img src="assets/team/hasan-ijaz-s.webp" alt="" width="56" height="56" loading="lazy"><img src="assets/team/amna-qaisar-s.webp" alt="" width="56" height="56" loading="lazy"><img src="assets/team/huzaifa-farooq-s.webp" alt="" width="56" height="56" loading="lazy"></div>
+                    <h2 class="lc">want the whole system built for you<span class="stop">?</span></h2>
+                    <p>A tool fixes one thing. We also build the full ops system in your Asana and train your team on it.</p>
+                    <div class="btns"><a class="btn btn-white" href="book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a><a class="btn btn-line" href="asana.html">See Asana builds</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="mbar" id="mbar" aria-hidden="true">
+        <div><b>Book a free 20 min call</b><small>20 minutes, with the people who build it.</small></div>
+        <a class="btn btn-sm" tabindex="-1" href="book.html">Book <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div><a href="/" class="logo"><img src="assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a><p>Done for you ops for $10M+ ecommerce founders. Live in 30 days.</p><div class="foot-social"><a href="https://www.linkedin.com/company/klarityops/" target="_blank" rel="noopener" aria-label="LinkedIn, KlarityOps company page, opens in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="https://www.instagram.com/klarityops/" target="_blank" rel="noopener" aria-label="Instagram, KlarityOps, opens in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>Instagram</a></div></div>
+                <div><h4>Company</h4><a href="/#system">How it works</a><a href="asana.html">Asana builds</a><a href="clickup.html">ClickUp builds</a><a href="case-studies.html">Case studies</a><a href="/#engagement">Pricing</a><a href="team.html">Team</a></div>
+                <div><h4>Free tools</h4><a href="tools.html">All free tools</a><a href="asana-tools.html">Tools for Asana</a><a href="founder-dependency-check.html">Founder dependency check</a><a href="weekly-scorecard.html">Weekly founder scorecard</a><a href="meeting-cost-calculator.html">Meeting cost calculator</a><a href="tools.html#kits">Template kits</a><a href="faq.html">FAQ</a></div>
+                <div><h4>Get in touch</h4><a href="mailto:hello@klarityops.com">hello@klarityops.com</a><a href="book.html">Book a free 20 min call</a><a href="roadmap.html">Roadmap</a><a href="https://hasan-ijaz-portfolio.vercel.app/" target="_blank" rel="noopener">Founder portfolio <i data-lucide="arrow-up-right"></i></a></div>
+            </div>
+            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="foot-legal"><a href="/privacy">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
+        </div>
+    </footer>
+
+    <!-- ================= CASE STUDY MODAL ================= -->
+    <div id="cs-modal" class="modal-overlay" onclick="closeCaseStudy(event)" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title" aria-hidden="true">
+        <div class="modal-panel cs-panel" id="cs-modal-panel"></div>
+    </div>
+
+    <!-- ================= SCREENSHOT LIGHTBOX ================= -->
+    <div id="lightbox" class="modal-overlay lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeLightbox()" aria-label="Close preview"><i data-lucide="x"></i></button>
+        <button class="lb-nav prev" type="button" onclick="lbStep(-1)" aria-label="Previous screen"><i data-lucide="chevron-left"></i></button>
+        <figure><img id="lightbox-img" src="data:," alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+        <button class="lb-nav next" type="button" onclick="lbStep(1)" aria-label="Next screen"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <!-- ================= VIDEO MODAL ================= -->
+    <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
+        <video id="hasan-video" controls playsinline preload="none" data-poster="assets/posters/hasan-intro.webp" data-src="assets/video/hasan-intro.mp4"></video>
+    </div>
+
+    <!-- ================= FREE KIT MODAL ================= -->
+    <div id="kit-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="kit-title">
+        <div class="modal-panel kit-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free template</span>
+                    <h2 id="kit-title">Get <span id="kit-name">the kit</span>, plus every other free template.</h2>
+                </div>
+                <button type="button" class="x-btn" onclick="closeKitModal()" aria-label="Close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="kit-form" novalidate>
+                    <div class="hp" aria-hidden="true"><input type="text" id="kit-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
+                    <div class="fgrid">
+                        <div class="fg"><label for="kit-fullname">Full name</label><input type="text" id="kit-fullname" required placeholder="Jane Doe" autocomplete="name"></div>
+                        <div class="fg"><label for="kit-mail">Work email</label><input type="email" id="kit-mail" required placeholder="jane@brand.com" autocomplete="email"></div>
+                        <div class="fg"><label for="kit-brand">Brand</label><input type="text" id="kit-brand" required placeholder="Your brand" autocomplete="organization"></div>
+                        <div class="fg"><label for="kit-role">Your role</label>
+                            <select id="kit-role" required><option value="">Select…</option><option>Founder / CEO</option><option>VP or Head of Ops</option><option>Marketing / Growth</option><option>Ops or project manager</option><option>Other</option></select></div>
+                        <div class="fg full"><label for="kit-rev">Annual revenue</label>
+                            <select id="kit-rev" required><option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option></select></div>
+                    </div>
+                    <p id="kit-err" class="kit-err" hidden>Something went wrong. Please try again in a minute.</p>
+                    <button type="submit" id="kit-submit" class="btn btn-block">Get every free template</button>
+                    <p class="form-note"><i data-lucide="lock"></i><span>One form opens every template. <a href="/privacy">How we use your details</a>.</span></p>
+                </form>
+                <div id="kit-done" class="loom-thanks" hidden>
+                    <span class="lt-ic"><i data-lucide="check"></i></span>
+                    <h3>Done. Every free template is yours.</h3>
+                    <p>Open this one now. Every other template on the site now opens straight away.</p>
+                    <a id="kit-open" class="btn" href="#" target="_blank" rel="noopener">Open the kit <i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOOKING MODAL ================= -->
+    <div id="booking-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="booking-modal-title">
+        <div class="modal-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free 20 minute call</span>
+                    <h2 id="booking-modal-title">Book your free call</h2>
+                    <p class="mp-sub">Four quick fields, then pick a time that suits you.</p>
+                </div>
+                <button type="button" class="x-btn" onclick="closeBookingModal()" aria-label="Close booking form"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="klarity-intake" class="bk-form" onsubmit="submitForm(event)">
+                    <div class="hp" aria-hidden="true"><input type="text" id="bk-hp" name="hp_check" tabindex="-1" autocomplete="off"></div>
+                    <input type="hidden" id="ctaSource" value="general_cta">
+                    <input type="hidden" id="selectedOffer" value="Free 20-min call">
+                    <input type="hidden" id="originOffer" value="Free 20-min call">
+                    <input type="hidden" id="pageUrl">
+                    <input type="hidden" id="pageTitle">
+                    <input type="hidden" id="team" value="">
+                    <input type="hidden" id="tools" value="">
+
+                    <div class="form-step active" data-step="1">
+                        <div class="fgrid">
+                            <div class="fg full">
+                                <label for="selectedOfferDisplay">I’m interested in</label>
+                                <select id="selectedOfferDisplay" onchange="handleOfferChange(this.value)">
+                                    <option>Free Loom</option>
+                                    <option value="Free 20-min call" selected>Free 20 min call</option>
+                                </select>
+                            </div>
+                            <div class="fg">
+                                <label for="name">Full name</label>
+                                <input type="text" id="name" required placeholder="Jane Doe" autocomplete="name">
+                            </div>
+                            <div class="fg">
+                                <label for="email">Work email</label>
+                                <input type="email" id="email" required placeholder="jane@brand.com" autocomplete="email">
+                            </div>
+                            <div class="fg">
+                                <label for="brand">Brand</label>
+                                <input type="text" id="brand" required placeholder="Your brand" autocomplete="organization">
+                            </div>
+                            <div class="fg">
+                                <label for="rev">Annual revenue</label>
+                                <select id="rev" required>
+                                    <option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option>
+                                </select>
+                            </div>
+                            <div class="fg full">
+                                <label for="pain">What still lands on you? <span class="opt">Optional</span></label>
+                                <textarea id="pain" rows="2" placeholder="e.g. Every approval still comes back to me."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="stepBackBtn" onclick="prevFormStep()" class="btn btn-ghost hidden"><i data-lucide="arrow-left"></i>Back</button>
+                        <div class="right">
+                            <button type="button" id="stepNextBtn" onclick="nextFormStep()" class="btn">Continue <i data-lucide="arrow-right"></i></button>
+                            <button type="submit" id="submitBtn" class="btn btn-block">Continue to pick a time <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <p class="form-note"><i data-lucide="lock"></i><span><span id="bk-note">30 seconds. Next you pick a time.</span> <a href="/privacy">How we use your details</a>.</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Form backend and ad IDs (client loads on first form touch, see core.js) ================= -->
+    <script>
+        const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
+
+        // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
+        // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
+        const GOOGLE_ADS_CONVERSION = '';
+        // Meta Pixel ID, digits only, e.g. '1234567890123456'
+        const META_PIXEL_ID = '1121491817533131';
+    </script>
+
+    <script src="assets/js/core.js" defer></script>
+
+    <script src="assets/js/site.js" defer></script>
+</body>
+</html>
