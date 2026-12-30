@@ -6,11 +6,11 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
-## 31 December 2026: Bulk is open
+## 31 December 2026: Bulk and Reports are open
 
 | What changed | Why |
 |---|---|
-| On `/asana-tools`, Bulk shows "Open to everyone" and a button to open it. | Bulk passed its tests and everyone can sign in. Reports is still in private testing. |
+| On `/asana-tools`, Bulk and Reports show "Open to everyone" and a button to open them. | Both passed their tests on real Asana and everyone can sign in. |
 
 ---
 
