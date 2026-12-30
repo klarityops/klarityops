@@ -299,7 +299,7 @@
         const showSent = (email) => {
             show(form, false);
             show($('is-noted'), false); // one thank you at a time
-            if (email) $('is-more-done-copy').textContent = `We read every one, and will reply to ${email}.`;
+            if (email) $('is-more-done-copy').textContent = `We read every note and will reply to ${email}.`;
             show($('is-more-done'));
             refreshIcons();
         };
