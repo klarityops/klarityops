@@ -13,6 +13,11 @@ Every change to the website, with the reason for it. Newest first.
 | "Free Loom" and "free systems audit" now read "Free Ops Audit" on every page, button and form. | One name for the free offer, the same as our posts. |
 | The buttons on the Inbox Sweep and Cascade pages open the short form instead of the call booking page. | The audit needs no call. |
 | The form still stores `Free Loom` as the offer value (`assets/js/site.js`). Links with `offer=Free Ops Audit` work too. | The leads sheet and past leads keep matching. |
+## 30 December 2026: Rule book button name
+
+| What changed | Why |
+|---|---|
+| The rules guide and the two popup pictures on the product page say "Rule book", not "Open rule book". | It has to match the button in the extension. |
 
 ---
 
