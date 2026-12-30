@@ -150,6 +150,7 @@
 .is-note a { color: var(--blue-700); font-weight: 700; }
 .is-err { margin-top: 12px; color: var(--red); font-size: 14.5px; font-weight: 700; }
 .is-done { text-align: center; padding: 12px 0; }
+.is-done:focus { outline: none; } /* focused by script so screen readers announce it, not a control */
 .is-done-ic { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; }
 .is-done-ic .lucide { width: 28px; height: 28px; }
 .is-done h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; }
