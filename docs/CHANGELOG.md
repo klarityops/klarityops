@@ -6,6 +6,17 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 31 December 2026: Tools for Asana page
+
+| What changed | Why |
+|---|---|
+| New page `/asana-tools` (`asana-tools.html`, `assets/css/asana-tools.css`, pictures in `assets/asana-tools/`): which tool to pick, a card per tool, three made-up examples that use several tools together, what is safe, short questions. | The tools and their guides were not linked from the website. |
+| Cascade, Audit and Inbox Sweep can be opened. Bulk and Reports are marked "In private testing", with only the guide and an email link. | Only our team can sign in to those two today. When one opens, take its name out of `data-testing` on `<main>` in `asana-tools.html`: its labels and buttons switch by themselves. |
+| `cascade.html`: "Request pilot access" is now "Open Cascade", with a link to the guide. | Cascade is open to everyone and free for one project. |
+| Linked from the Free tools menu, the phone menu and the footer on every page except the Inbox Sweep pages, from a section on `tools.html` and a line under the questions on `asana.html`. | So people find it. |
+
+---
+
 ## 31 December 2026: the free offer is called Free Ops Audit
 
 | What changed | Why |
