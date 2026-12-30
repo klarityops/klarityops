@@ -381,7 +381,7 @@ const stepBackBtn = document.getElementById('stepBackBtn');
 const stepNextBtn = document.getElementById('stepNextBtn');
 const submitBtn = document.getElementById('submitBtn');
 const totalSteps = 1;
-const BOOKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxD1uWf89A44zFaGfs1tRw40_tiYS-LMuhcUY-sOwGg5mUQI-d26TTJ8EsRDPjlvFnc/exec';
+const BOOKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzVpf4YDuFTSt1-gpwWMSqOAZ2VOjHqvbVrI2Rcd6P9Lx9STLX7sI6Ms4zmow6pp30c/exec';
 let bookingReturn = null;
 
 function updateStepUI() {

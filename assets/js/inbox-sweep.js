@@ -43,18 +43,18 @@
         return false;
     }
 
-    /** Backup copy to the team's Sheet, only when the main save fails. Same shape as the booking form (site.js). */
-    function backup(kind, contact, extra) {
+    /** Copy to the team's Sheet, one tab per form (selectedOffer picks the tab). Same shape as the booking form (site.js). */
+    function copyToSheet(kind, saved, contact, type, note) {
         try {
             const body = JSON.stringify({
-                fullName: contact.first_name || '', email: contact.email, brandName: contact.company || '', monthlyRevenue: '',
-                teamSize: contact.team_size || '', tools: '', painPoint: `${kind}${extra ? ' | ' + extra : ''}`,
-                selectedOffer: kind, originOffer: kind, ctaSource: 'inbox_sweep', pageUrl: window.location.href,
-                pageTitle: document.title, submittedAt: new Date().toISOString(), savedToSupabase: false
+                fullName: contact.first_name || '', email: contact.email || '', brandName: contact.company || '', monthlyRevenue: '',
+                teamSize: contact.team_size || '', tools: '', painPoint: note || kind,
+                selectedOffer: kind, originOffer: type || kind, ctaSource: 'inbox_sweep', pageUrl: window.location.href,
+                pageTitle: document.title, submittedAt: new Date().toISOString(), savedToSupabase: saved
             });
             return navigator.sendBeacon(BOOKING_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
         } catch (err) {
-            console.error('Backup copy failed:', err);
+            console.error('Sheet copy failed:', err);
             return false;
         }
     }
@@ -231,10 +231,10 @@
                     marketing_consent: fields.marketing_consent.checked,
                     ...attribution()
                 };
-                // If the main save fails, keep a backup copy. A second failure still shows the link: a save must never block the install.
-                if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead))
-                    || backup('Inbox Sweep access', contact, `Role: ${lead.role} | Follow ups: ${lead.marketing_consent ? 'yes' : 'no'}`)
-                    || ++failures >= 2) { showDone(lead); return; }
+                const saved = await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead));
+                const copied = copyToSheet('Inbox Sweep access', saved, contact, '', `Role: ${lead.role} | Follow ups: ${lead.marketing_consent ? 'yes' : 'no'}`);
+                // Either one is enough. If both fail twice, still show the link: a save must never block the install.
+                if (saved || copied || ++failures >= 2) { showDone(lead); return; }
             } else {
                 const row = {
                     ...contact,
@@ -245,7 +245,9 @@
                     referrer: clip(document.referrer, MAX.url),
                     user_agent: clip(navigator.userAgent, MAX.userAgent)
                 };
-                if (await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row)) || backup('Inbox Sweep weekly report', contact)) { showDone(); return; }
+                const saved = await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row));
+                const copied = copyToSheet('Inbox Sweep weekly report', saved, contact);
+                if (saved || copied) { showDone(); return; }
             }
 
             button.disabled = false;
@@ -261,6 +263,7 @@
         if (!group) return;
         const buttons = [...group.querySelectorAll('.is-reason')];
         const error = $('is-bye-err');
+        let picked = ''; // the saved reason
         let rowId = null; // set once a reason is saved; the optional details attach to this row
 
         const setPicked = (button, picked) => {
@@ -281,6 +284,8 @@
                 user_agent: clip(navigator.userAgent, MAX.userAgent)
             }));
             if (!saved) { setPicked(button, false); show(error); return; }
+            copyToSheet('Inbox Sweep uninstall', saved, {}, button.dataset.reason, `Version: ${$('is-bye-v').value || 'unknown'}`);
+            picked = button.dataset.reason;
             rowId = id;
             show($('is-noted'));
             show($('is-more'));
@@ -305,7 +310,7 @@
             const saved = await save('Details', () => sb.rpc('inbox_sweep_uninstall_add_details', {
                 p_id: rowId, p_details: details, p_email: email ? email.toLowerCase() : null
             }));
-            if (saved) { showSent(); return; }
+            if (saved) { copyToSheet('Inbox Sweep uninstall', saved, { email }, picked, details || '(left an email only)'); showSent(); return; }
 
             sendButton.disabled = false;
             sendButton.textContent = 'Send';
