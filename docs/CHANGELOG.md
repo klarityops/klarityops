@@ -6,6 +6,18 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 31 December 2026: Tools for Asana, drawn scenes, icons and motion
+
+| What changed | Why |
+|---|---|
+| The five screenshots on `/asana-tools` are now small drawn scenes (inline SVG in `asana-tools.html`, look in `assets/css/asana-tools.css`). Old pictures in `assets/asana-tools/` deleted. | The screenshots looked blurry and did not show what a tool does. |
+| Each tool shows its real app icon in the list, on its card and in "Use them together". Yellow always marks what the tool did. | So you recognise a tool everywhere on the page. |
+| A scene plays once when it comes into view, and again on hover or keyboard focus. The paths in "Use them together" draw step by step (`assets/js/asana-tools.js`). With reduced motion or without JavaScript the finished picture shows. | Shows the work in 3 seconds, without endless movement. |
+| "See the guide" is a second button. | It was easy to miss. |
+| Links to Audit, Bulk and Reports use `audit.`, `bulk.` and `reports.klarityops.com`. | Their new addresses. |
+
+---
+
 ## 31 December 2026: Tools for Asana page
 
 | What changed | Why |
