@@ -434,9 +434,8 @@ function prevFormStep() {
 // Default offer is the free fit call: the entry point to every engagement,
 // and what all paid ads promise. Pricing CTAs pass their own offer.
 const DEFAULT_OFFER = 'Free 20-min call';
-// Visitors see "Free Ops Audit". The stored value stays 'Free Loom' so the leads sheet and past leads keep matching.
-// Old and new offer names arrive from ads and links. Map them to the stored values.
-const OFFER_ALIASES = { 'free 20-min fit call': 'Free 20-min call', 'free launch leak loom': 'Free Loom', 'free 5-min loom': 'Free Loom', 'free ops audit': 'Free Loom', 'free systems audit': 'Free Loom' };
+// Old offer names still arrive from saved ads and links. Map them to the current names.
+const OFFER_ALIASES = { 'free 20-min fit call': 'Free 20-min call', 'free launch leak loom': 'Free Loom', 'free 5-min loom': 'Free Loom' };
 const canonOffer = (o) => OFFER_ALIASES[String(o || '').trim().toLowerCase()] || o;
 
 function handleOfferChange(nextOffer) {
@@ -444,14 +443,7 @@ function handleOfferChange(nextOffer) {
     document.getElementById('selectedOffer').value = normalizedOffer;
     document.getElementById('selectedOfferDisplay').value = normalizedOffer;
     const loom = normalizedOffer === 'Free Loom';
-    submitBtn.textContent = loom ? 'Send me my audit' : 'Continue to pick a time';
-    // The header says "Book your free call" by default. The audit needs no call, so it gets its own words.
-    const label = bookingModal.querySelector('.mp-head .label');
-    if (label) label.lastChild.textContent = loom ? 'Free Ops Audit' : 'Free 20 minute call';
-    const heading = document.getElementById('booking-modal-title');
-    if (heading) heading.textContent = loom ? 'Get your Free Ops Audit' : 'Book your free call';
-    const sub = bookingModal.querySelector('.mp-sub');
-    if (sub) sub.textContent = loom ? 'Four quick fields, then we record your video.' : 'Four quick fields, then pick a time that suits you.';
+    submitBtn.textContent = loom ? 'Send me my Loom' : 'Continue to pick a time';
     const note = document.getElementById('bk-note');
     if (note) note.textContent = loom ? '30 seconds. No call needed: the video lands in your inbox within 2 working days.' : '30 seconds. Next you pick a time.';
 }
@@ -549,9 +541,9 @@ function showLoomThanks(addr) {
     const body = bookingModal.querySelector('.mp-body');
     const safe = String(addr || '').replace(/[<>&"]/g, '');
     body.querySelectorAll(':scope > *').forEach((el) => { el.hidden = true; });
-    body.insertAdjacentHTML('beforeend', `<div class="loom-thanks"><span class="lt-ic"><i data-lucide="video"></i></span><h3>Got it. Your Free Ops Audit is on its way.</h3><p>Within 2 working days we’ll send a 5 minute video to <b>${safe}</b>, with a personal look at your setup and the first three fixes.</p><button type="button" class="btn btn-ghost" onclick="closeBookingModal()">Close</button></div>`);
+    body.insertAdjacentHTML('beforeend', `<div class="loom-thanks"><span class="lt-ic"><i data-lucide="video"></i></span><h3>Got it. Your Loom is on its way.</h3><p>Within 2 working days we’ll send a 5 minute video to <b>${safe}</b>, with a personal look at your setup and the first three fixes.</p><button type="button" class="btn btn-ghost" onclick="closeBookingModal()">Close</button></div>`);
     if (window.lucide) lucide.createIcons();
-    submitBtn.textContent = 'Send me my audit';
+    submitBtn.textContent = 'Send me my Loom';
     [submitBtn, stepNextBtn, stepBackBtn].forEach((b) => { b.disabled = false; });
 }
 
