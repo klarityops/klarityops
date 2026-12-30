@@ -16,6 +16,15 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 31 December 2026: offer name change undone
+
+| What changed | Why |
+|---|---|
+| The "Free Ops Audit" rename (#28) is undone. The site says "Free Loom" and "free systems audit" again, and the booking form header is as it was. | Hasan asked to undo it. It went beyond the Inbox Sweep work. |
+| The Inbox Sweep pages keep "Rule book", not "Open rule book". | It has to match the button in the extension. |
+
+---
+
 ## 28 December 2026: shorter Inbox Sweep access form
 
 | What changed | Why |
