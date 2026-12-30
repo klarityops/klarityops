@@ -6,6 +6,14 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 30 December 2026: Rule book button name
+
+| What changed | Why |
+|---|---|
+| The rules guide and the two popup pictures on the product page say "Rule book", not "Open rule book". | It has to match the button in the extension. |
+
+---
+
 ## 28 December 2026: shorter Inbox Sweep access form
 
 | What changed | Why |
