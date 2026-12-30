@@ -12,9 +12,9 @@
     const CHROME_STORE_LINK = 'https://chromewebstore.google.com/detail/inbox-sweep-by-klarityops/acgcaolfkinlkmflkneenddbcmimmhib?utm_source=klarityops.com&utm_medium=website';
     const ACCESS_FORM_LINK = '/inbox-sweep/report?access=1';
 
-    // Web app link of the welcome email script (kept in the inbox-sweep repo, folder welcome-email).
-    // While empty, no email is sent and the page does not mention one.
-    const WELCOME_EMAIL_URL = '';
+    // Asks the forms script (inbox-sweep repo, forms-script/) to email the install link after a Get Access entry.
+    // false: no email is sent and the page does not mention one.
+    const WELCOME_EMAIL = true;
     const SAVE_TIMEOUT_MS = 8000;
 
     // Values the extension adds to its links. Kept for the browser session
@@ -50,24 +50,12 @@
                 fullName: contact.first_name || '', email: contact.email || '', brandName: contact.company || '', monthlyRevenue: '',
                 teamSize: contact.team_size || '', tools: '', painPoint: note || kind,
                 selectedOffer: kind, originOffer: type || kind, ctaSource: 'inbox_sweep', pageUrl: window.location.href,
-                pageTitle: document.title, submittedAt: new Date().toISOString(), savedToSupabase: saved
+                pageTitle: document.title, submittedAt: new Date().toISOString(), savedToSupabase: saved,
+                welcome: WELCOME_EMAIL && kind === 'Inbox Sweep access'
             });
             return navigator.sendBeacon(BOOKING_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
         } catch (err) {
             console.error('Sheet copy failed:', err);
-            return false;
-        }
-    }
-
-    /** Asks the welcome email script to send the install link. True means the request left the browser. */
-    function sendWelcomeEmail(lead) {
-        if (!WELCOME_EMAIL_URL) return false;
-        try {
-            const { email, first_name, company, team_size, role, marketing_consent, utm_source } = lead;
-            const body = JSON.stringify({ email, first_name, company, team_size, role, marketing_consent, utm_source });
-            return navigator.sendBeacon(WELCOME_EMAIL_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
-        } catch (err) {
-            console.error('Welcome email request failed:', err);
             return false;
         }
     }
@@ -196,9 +184,9 @@
             }
         });
 
-        const showDone = (lead) => {
+        const showDone = (emailed) => {
             if (accessMode) {
-                showNextStep(clip(form.elements.email.value, MAX.email) || '', Boolean(lead && sendWelcomeEmail(lead)));
+                showNextStep(clip(form.elements.email.value, MAX.email) || '', Boolean(emailed));
             } else {
                 doneTitle.textContent = "You're in. We'll email you when the first report is ready.";
             }
@@ -235,7 +223,7 @@
                 const saved = await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead));
                 const copied = copyToSheet('Inbox Sweep access', saved, contact, '', `Role: ${lead.role} | Follow ups: ${lead.marketing_consent ? 'yes' : 'no'}`);
                 // Either one is enough. If both fail twice, still show the link: a save must never block the install.
-                if (saved || copied || ++failures >= 2) { showDone(lead); return; }
+                if (saved || copied || ++failures >= 2) { showDone(WELCOME_EMAIL && copied); return; }
             } else {
                 const row = {
                     ...contact,
