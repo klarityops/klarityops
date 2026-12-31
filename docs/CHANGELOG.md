@@ -6,6 +6,14 @@ Every change to the website, with the reason for it. Newest first.
 
 ---
 
+## 31 December 2026: Inbox Sweep page mentions tabs and Compact view
+
+| What changed | Why |
+|---|---|
+| The "Preview first" section says it works on your own Inbox tabs, and in Compact and Detailed view. | New since 1.2.0. Merge only once 1.2.5 is approved in the Chrome Web Store, because 1.1.8 does neither. |
+
+---
+
 ## 31 December 2026: Bulk and Reports are open
 
 | What changed | Why |
